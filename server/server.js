@@ -9,11 +9,14 @@ dotenv.config();
 const app = express();
 app.use(cors());
 app.use(express.json());
-app.use(express.static('C:/Users/ASUS/Desktop/E-commerce/client/src/Immagini'));
+//app.use(express.static('C:/Users/ASUS/Desktop/E-commerce/client/src/Immagini'));
 
 
 // Routes
-app.use('/api/products', productRoutes);
+// tutte le richieste che iniziano con "/" saranno gestite dal router products
+// (credo intenda products.js)
+// in realtà secondo me sto dando come path relativo / a cui products aggiungerà suoi path
+app.use('/', productRoutes);
 
-const PORT = process.env.PORT || 5000;
+const PORT = 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));

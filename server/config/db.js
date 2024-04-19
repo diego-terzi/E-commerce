@@ -1,3 +1,4 @@
+//questo file configura accesso al db
 const mysql = require('mysql');
 const dotenv = require('dotenv');
 dotenv.config();

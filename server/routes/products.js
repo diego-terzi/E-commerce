@@ -1,8 +1,10 @@
 const express = require('express');
-const { getProducts, getProductById, createProduct, updateProduct, deleteProduct } = require('../controllers/productController');
+const { getProducts, getRatings } = require('../controllers/productController'); // {} mettici dentro tutte le funzioni che scriverai in productController.js
 const router = express.Router();
 
-router.route('/').get(getProducts)//.post(createProduct);
+//Configura il router per rispondere alle richieste GET al percorso "/" con la funzione getProducts
+router.route('/api/products').get(getProducts)//.post(createProduct);
+router.route('/api/meanRatings').get(getRatings)
 //router.route('/:id').get(getProductById).put(updateProduct).delete(deleteProduct);
 
 module.exports = router;

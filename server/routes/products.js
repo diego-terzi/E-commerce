@@ -1,5 +1,5 @@
 const express = require('express');
-const { getProducts, getRatings } = require('../controllers/productController'); // {} mettici dentro tutte le funzioni che scriverai in productController.js
+const { getProductsImproved, getRatings } = require('../controllers/productController'); // {} mettici dentro tutte le funzioni che scriverai in productController.js
 const router = express.Router();
 
 //Configura il router per rispondere alle richieste GET al percorso "/" con la funzione getProducts

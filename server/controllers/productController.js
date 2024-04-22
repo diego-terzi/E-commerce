@@ -80,6 +80,7 @@ exports.getRatings = (req, res) => {
     });
 };
 
+/*
 //ID_prodotto, quantità per ogni valutazione, DA IMPLEMENTARE
 exports.getRatings = (req, res) => {
     db.query("SELECT * FROM RATINGS", (err, results) => {
@@ -99,6 +100,6 @@ exports.getRatings = (req, res) => {
         }
     });
 };
-
+*/
 // Aggiungi qui gli altri metodi per CRUD, due metodi per ogni tabella del database per prendere e aggiungere
 // magari anche modificare etc

@@ -1,13 +1,52 @@
 //questo file contiene i metodi di accesso al database
 const db = require('../config/db');
 
-//tutti i prodotti con tutti gli attributi
+//tutti i prodotti con tutti gli attributi, AGGIUNGICI ad ogni prodotto la media delle sue ratings
 exports.getProducts = (req, res) => {
     db.query("SELECT * FROM PRODOTTI", (err, results) => {
         if (err) {
             res.status(500).send(err);
         } else {
             res.status(200).json(results);
+        }
+    });
+};
+
+exports.getProductsImproved = (req, res) => {
+    db.query("SELECT * FROM PRODOTTI", (err, products) => {
+        if (err) {
+            res.status(500).send(err);
+        } else {
+            db.query("SELECT * FROM RATINGS", (err, ratings) => {
+                if (err) {
+                    res.status(500).send(err);
+                } else {
+                    const ratingSums = {};
+                    const ratingCounts = {};
+
+                    ratings.forEach(rating => {
+                        if (!ratingSums[rating.id]) {
+                            ratingSums[rating.id] = 0;
+                            ratingCounts[rating.id] = 0;
+                        }
+                        ratingSums[rating.id] += rating.valutazione;
+                        ratingCounts[rating.id]++;
+                    });
+
+                    // Calcola la media delle valutazioni per prodotto
+                    const averageRatings = {};
+                    for (const id in ratingSums) {
+                        averageRatings[id] = ratingSums[id] / ratingCounts[id];
+                    }
+
+                    // Aggiungi la media delle valutazioni ai dati del prodotto
+                    products.forEach(product => {
+                        product.averageRating = averageRatings[product.id] || 0;
+                    });
+
+                    res.status(200).json(products);
+                }
+            });
         }
     });
 };
@@ -41,12 +80,12 @@ exports.getRatings = (req, res) => {
     });
 };
 
-//ID_prodotto, quantità per ogni valutazione
+//ID_prodotto, quantità per ogni valutazione, DA IMPLEMENTARE
 exports.getRatings = (req, res) => {
     db.query("SELECT * FROM RATINGS", (err, results) => {
         if (err) {
             res.status(500).send(err);
-        } else {  //DA IMPLEMENTARE
+        } else {  //IMPLEMENTALO
             const ratingCounts = {};
 
             results.forEach(result => {
@@ -56,7 +95,7 @@ exports.getRatings = (req, res) => {
                 ratingCounts[result.id]++;
             }
 
-            res.status(200).json(ratingCounts);
+            //res.status(200).json(ratingCounts);
         }
     });
 };

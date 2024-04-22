@@ -3,7 +3,7 @@ const db = require('../config/db');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 
-//tutti i prodotti con applicati filtraggi dinamici
+//tutti i prodotti filtrati e con valutazione media
 exports.getProductsFiltered = (req, res) => {
     const categoria = req.query.categoria;
     const priceRange = req.query.costo;
@@ -154,7 +154,7 @@ exports.register = (req, res) => {
     });
 };
 
-//autentifica
+//autentifica utente
 exports.login = (req, res) => {
     const { username, password } = req.body;
 

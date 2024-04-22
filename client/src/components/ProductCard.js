@@ -41,7 +41,7 @@ function ProductCard({ product, onAddToCart }) {
               {product.nome}
             </a>
           </h3>
-          <StarRating rating={product.ratings} />
+          <StarRating rating={product.valutazioneMedia} />
         </div>
         <p className="text-sm font-medium text-gray-900">${product.costo}</p>
       </div>

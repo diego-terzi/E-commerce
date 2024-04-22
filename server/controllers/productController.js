@@ -38,7 +38,7 @@ exports.getProductsFiltered = (req, res) => {
                     const ratingSums = {};
                     const ratingCounts = {};
 
-                    ratings.forEach(rating => {
+                    valutazioni.forEach(rating => {
                         if (!ratingSums[rating.id]) {
                             ratingSums[rating.id] = 0;
                             ratingCounts[rating.id] = 0;

@@ -25,7 +25,6 @@ function Navbar() {
                         <li><Link to="/" className="block py-2 pr-4 pl-3 text-blue-700 rounded md:bg-transparent md:p-0 dark:text-white" aria-current="page">Home</Link></li>
                         <li><Link to="/products" className="block py-2 pr-4 pl-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 dark:hover:text-white md:dark:hover:text-blue-500 dark:text-white dark:hover:bg-gray-700">Prodotti</Link></li>
                         <li><Link to="/cart" className="block py-2 pr-4 pl-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 dark:hover:text-white md:dark:hover:text-blue-500 dark:text-white dark:hover:bg-gray-700">Carrello</Link></li>
-                        <li><Link to="/checkout" className="block py-2 pr-4 pl-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 dark:hover:text-white md:dark:hover:text-blue-500 dark:text-white dark:hover:bg-gray-700">Checkout</Link></li>
                     </ul>
                 </div>
             </div>

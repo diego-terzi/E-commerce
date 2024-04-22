@@ -22,16 +22,69 @@ exports.getProductsFiltered = (req, res) => {
     }
 
     if (minPrice && maxPrice) {
-        //credo che prenda la prima se c era una categoria se no la seconda
+        //prende la prima se c era una categoria se no la seconda
         query += categoria ? " AND costo BETWEEN ? AND ?" : " WHERE costo BETWEEN ? AND ?";
         queryParams.push(minPrice, maxPrice);
     }
 
-    db.query(query, queryParams, (err, results) => {
+    db.query(query, queryParams, (err, products) => {
         if (err) {
             res.status(500).send(err);
         } else {
-            res.status(200).json(results);
+            db.query('SELECT * FROM VALUTAZIONI', (err, valutazioni) => {
+                if (err) {
+                    res.status(500).send(err);
+                } else {
+                    products.forEach(product => {
+                        let valutazioniProdotto = valutazioni.filter(valutazione => valutazione.id_prodotto === product.id);
+                        let sommaValutazioni = valutazioniProdotto.reduce((sum, valutazione) => sum + valutazione.valutazione, 0);
+                        let mediaValutazioni = (sommaValutazioni / valutazioniProdotto.length) || 0;
+                        product.mediaValutazioni = mediaValutazioni;
+                    });
+
+                    res.status(200).json(products);
+                }
+            });
+        }
+    });
+};
+
+//poi togli Improved e elimina l'altra funzione      AL MOMENTO INUTILIZZATAAAAAAAAAA
+exports.getProductsImproved = (req, res) => {
+    db.query("SELECT * FROM PRODOTTI", (err, products) => {
+        if (err) {
+            res.status(500).send(err);
+        } else {
+            db.query("SELECT * FROM RATINGS", (err, ratings) => {
+                if (err) {
+                    res.status(500).send(err);
+                } else {
+                    const ratingSums = {};
+                    const ratingCounts = {};
+
+                    ratings.forEach(rating => {
+                        if (!ratingSums[rating.id]) {
+                            ratingSums[rating.id] = 0;
+                            ratingCounts[rating.id] = 0;
+                        }
+                        ratingSums[rating.id] += rating.valutazione;
+                        ratingCounts[rating.id]++;
+                    });
+
+                    // Calcola la media delle valutazioni per prodotto
+                    const averageRatings = {};
+                    for (const id in ratingSums) {
+                        averageRatings[id] = ratingSums[id] / ratingCounts[id];
+                    }
+
+                    // Aggiungi la media delle valutazioni ai dati del prodotto
+                    products.forEach(product => {
+                        product.valutazioneMedia = averageRatings[product.id] || 0;
+                    });
+
+                    res.status(200).json(products);
+                }
+            });
         }
     });
 };

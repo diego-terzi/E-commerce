@@ -12,7 +12,41 @@ exports.getProducts = (req, res) => {
     });
 };
 
-//poi togli Improved e elimina l'altra funzione
+//tutti i prodotti con applicati filtraggi dinamici
+exports.getProductsFiltered = (req, res) => {
+    const categoria = req.query.categoria;
+    const priceRange = req.query.costo;
+    let minPrice, maxPrice;
+    
+    if (priceRange) {
+        [minPrice, maxPrice] = priceRange.split(':');
+    }
+
+    let query = "SELECT * FROM PRODOTTI";
+    let queryParams = [];
+
+    if (categoria) {
+        query += " WHERE categoria = ?";
+        queryParams.push(categoria);
+    }
+
+    if (minPrice && maxPrice) {
+        //credo che prenda la prima se c era una categoria se no la seconda
+        query += categoria ? " AND costo BETWEEN ? AND ?" : " WHERE costo BETWEEN ? AND ?";
+        queryParams.push(minPrice, maxPrice);
+    }
+
+    db.query(query, queryParams, (err, results) => {
+        if (err) {
+            res.status(500).send(err);
+        } else {
+            res.status(200).json(results);
+        }
+    });
+};
+
+
+//poi togli Improved e elimina l'altra funzione      AL MOMENTO INUTILIZZATAAAAAAAAAA
 exports.getProductsImproved = (req, res) => {
     db.query("SELECT * FROM PRODOTTI", (err, products) => {
         if (err) {
@@ -52,7 +86,8 @@ exports.getProductsImproved = (req, res) => {
     });
 };
 
-//coppie ID_prodotto, valutazione_media
+/*
+//coppie ID_prodotto, valutazione_media 
 exports.getRatings = (req, res) => {
     db.query("SELECT * FROM RATINGS", (err, results) => {
         if (err) {
@@ -80,14 +115,14 @@ exports.getRatings = (req, res) => {
         }
     });
 };
-
+*/
 
 //restituisce un array numeroValutazioni[id][valutazione] e ogni valore restituisce il conteggio
 exports.getRatings = (req, res) => {
     db.query("SELECT * FROM RATINGS", (err, results) => {
         if (err) {
             res.status(500).send(err);
-        } else {  //IMPLEMENTALO
+        } else {
             const numeroValutazioni = {};
 
             results.forEach(result => {

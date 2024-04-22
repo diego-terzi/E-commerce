@@ -41,7 +41,7 @@ exports.getProductsImproved = (req, res) => {
 
                     // Aggiungi la media delle valutazioni ai dati del prodotto
                     products.forEach(product => {
-                        product.averageRating = averageRatings[product.id] || 0;
+                        product.valutazioneMedia = averageRatings[product.id] || 0;
                     });
 
                     res.status(200).json(products);

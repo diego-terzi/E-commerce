@@ -2,7 +2,7 @@ import React from 'react';
 
 function HeroSection() {
   return (
-    <div className="hero bg-gray-200 p-10 flex justify-between items-center">
+    <div className="hero bg-gray-200 p-3 flex justify-between items-center">
       <h1 className="text-3xl font-bold">Benvenuti nel nostro Store!</h1> {/* Spostiamo la scritta a sinistra */}
       <div className="flex gap-4">
         <button className="btn bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">

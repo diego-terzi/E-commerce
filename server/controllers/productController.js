@@ -31,15 +31,31 @@ exports.getProductsFiltered = (req, res) => {
         if (err) {
             res.status(500).send(err);
         } else {
-            db.query('SELECT * FROM VALUTAZIONI', (err, valutazioni) => {
+            db.query('SELECT * FROM RATINGS', (err, valutazioni) => {
                 if (err) {
                     res.status(500).send(err);
                 } else {
+                    const ratingSums = {};
+                    const ratingCounts = {};
+
+                    ratings.forEach(rating => {
+                        if (!ratingSums[rating.id]) {
+                            ratingSums[rating.id] = 0;
+                            ratingCounts[rating.id] = 0;
+                        }
+                        ratingSums[rating.id] += rating.valutazione;
+                        ratingCounts[rating.id]++;
+                    });
+
+                    // Calcola la media delle valutazioni per prodotto
+                    const averageRatings = {};
+                    for (const id in ratingSums) {
+                        averageRatings[id] = ratingSums[id] / ratingCounts[id];
+                    }
+
+                    // Aggiungi la media delle valutazioni ai dati del prodotto
                     products.forEach(product => {
-                        let valutazioniProdotto = valutazioni.filter(valutazione => valutazione.id_prodotto === product.id);
-                        let sommaValutazioni = valutazioniProdotto.reduce((sum, valutazione) => sum + valutazione.valutazione, 0);
-                        let mediaValutazioni = (sommaValutazioni / valutazioniProdotto.length) || 0;
-                        product.mediaValutazioni = mediaValutazioni;
+                        product.valutazioneMedia = averageRatings[product.id] || 0;
                     });
 
                     res.status(200).json(products);

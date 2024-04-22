@@ -1,7 +1,7 @@
 //questo file contiene i metodi di accesso al database
 const db = require('../config/db');
 
-//tutti i prodotti con tutti gli attributi, AGGIUNGICI ad ogni prodotto la media delle sue ratings
+//tutti i prodotti con tutti gli attributi standard.    AL MOMENTO INUTILIZZATAAAAAAAAAA
 exports.getProducts = (req, res) => {
     db.query("SELECT * FROM PRODOTTI", (err, results) => {
         if (err) {
@@ -12,6 +12,7 @@ exports.getProducts = (req, res) => {
     });
 };
 
+//poi togli Improved e elimina l'altra funzione
 exports.getProductsImproved = (req, res) => {
     db.query("SELECT * FROM PRODOTTI", (err, products) => {
         if (err) {
@@ -80,26 +81,30 @@ exports.getRatings = (req, res) => {
     });
 };
 
-/*
-//ID_prodotto, quantità per ogni valutazione, DA IMPLEMENTARE
+
+//restituisce un array numeroValutazioni[id][valutazione] e ogni valore restituisce il conteggio
 exports.getRatings = (req, res) => {
     db.query("SELECT * FROM RATINGS", (err, results) => {
         if (err) {
             res.status(500).send(err);
         } else {  //IMPLEMENTALO
-            const ratingCounts = {};
+            const numeroValutazioni = {};
 
             results.forEach(result => {
-                if (!ratingCounts[result.id]) {
-                    ratingCounts[result.id] = 0;
+                if (!numeroValutazioni[result.id]) {
+                    numeroValutazioni[result.id] = {};
                 }
-                ratingCounts[result.id]++;
-            }
+                if (!numeroValutazioni[result.id][result.rating]) {
+                    numeroValutazioni[result.id][result.rating] = 0;
+                }
+                //alla fine per ogni recensione aggiungo al suo ID un ++ sulla valutazione
+                numeroValutazioni[result.id][result.rating]++;
+            });
 
-            //res.status(200).json(ratingCounts);
+            res.status(200).json(numeroValutazioni);
         }
     });
 };
-*/
+
 // Aggiungi qui gli altri metodi per CRUD, due metodi per ogni tabella del database per prendere e aggiungere
 // magari anche modificare etc

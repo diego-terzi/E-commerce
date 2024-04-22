@@ -12,6 +12,12 @@ function App() {
   return (
     <Router>
       <Navbar />
+      <style> {`
+          body {
+            padding-top: 70px; // Assumi che la navbar sia alta 64px
+          }
+      `}
+      </style>
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/products" element={<ProductPage />} />

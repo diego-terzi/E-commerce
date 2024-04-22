@@ -12,13 +12,13 @@ function useQuery() {
 function ProductPage() {
     const [products, setProducts] = useState([]);
     const query = useQuery();
-    const category = query.get('category'); // Ottenere il valore della categoria dall'URL
+    const category = query.get('categoria'); // Ottenere il valore della categoria dall'URL
 
     useEffect(() => {
         async function fetchProducts() {
             try {
-                const url = category
-                    ? `http://localhost:5000/api/products?category=${category}`
+                const url = category 
+                    ? `http://localhost:5000/api/products?categoria=${category}`
                     : 'http://localhost:5000/api/products'; // Usa il filtro di categoria se presente
                 const response = await axios.get(url);
                 setProducts(response.data);

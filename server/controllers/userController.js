@@ -34,6 +34,8 @@ exports.login = (req, res) => {
     const { mail, password } = req.body;
     console.log("Login function started");
     db.query('SELECT * FROM UTENTI WHERE mail = ?', [mail], async (err, results) => {
+        console.log('Error:', err);
+        console.log('Results:', results);
         if (err || results.length === 0 || !(await bcrypt.compare(password, results[0].password))) {
             console.log("errore nella query di login");
             return res.status(401).json({message:'mail or password is incorrect'});

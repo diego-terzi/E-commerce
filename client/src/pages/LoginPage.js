@@ -2,21 +2,24 @@ import React, { useState } from 'react';
 
 function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
+  const [mail, setEmail] = useState('');
+  const [password, setPassword] = useState('');
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    const formData = {
-      email: event.target.email.value,
-      password: event.target.password.value
+
+    const userData = {
+      mail,
+      password,
     };
 
     try {
-      const response = await fetch('/api/login', {
+      const response = await fetch('http://localhost:5000/api/login', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify(formData)
+        body: JSON.stringify(userData)
       });
 
       if (response.ok) {
@@ -53,6 +56,8 @@ function LoginPage() {
               </label>
               <div className="mt-2">
                 <input
+                  value={mail}
+                  onChange={(e) => setEmail(e.target.value)}
                   id="email"
                   name="email"
                   type="email"
@@ -69,6 +74,8 @@ function LoginPage() {
               </label>
               <div className="mt-2 flex items-center justify-between">
                 <input
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
                   id="password"
                   name="password"
                   type={showPassword ? "text" : "password"}

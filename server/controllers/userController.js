@@ -13,7 +13,7 @@ exports.register = (req, res) => {
         }
 
         if (results.length > 0) {
-            return res.status(409).send('This username is already in use');
+            return res.status(409).json({message:'Register failed'});
         }
 
         const hashedPassword = await bcrypt.hash(password, 10); //(pw + n_rounds) tipo
@@ -24,7 +24,7 @@ exports.register = (req, res) => {
                 return res.status(500).send(err);
             }
             console.log("utente inserito");
-            res.status(201).send('User registered');
+            res.status(201).json({message: 'User registered', username: results.username});
         });
     });
 };

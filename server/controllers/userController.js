@@ -35,7 +35,7 @@ exports.login = (req, res) => {
     console.log("Login function started");
     db.query('SELECT * FROM UTENTI WHERE mail = ?', [mail], async (err, results) => {
         //console.log('Results:', results);
-        console.log('mail:', results.mail);
+        console.log('stored mail:', results[0].mail);
         console.log('Stored hash:', results[0].password);
         //console.log('Provided password:', password);
 

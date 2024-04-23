@@ -5,9 +5,9 @@ const { register, login } = require('../controllers/userController');
 const router = express.Router();
 
 //Configura il router per rispondere alle richieste GET al percorso "/" con la funzione getProducts
-router.route('/api/register').post(register)
 router.route('/api/products').get(getProductsFiltered)//.post(createProduct);
 router.route('/api/meanRatings').get(getRatings)
+router.route('/api/register').post(register)
 router.route('/api/login').post(login)
 
 module.exports = router;

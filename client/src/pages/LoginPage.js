@@ -1,18 +1,17 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 function LoginPage() {
-  // Aggiungi un gestore di invio per gestire la logica di login
-  const handleSubmit = async (event) => {
-    event.preventDefault(); // Previene il comportamento di invio di default del form
+  const [showPassword, setShowPassword] = useState(false);
 
+  const handleSubmit = async (event) => {
+    event.preventDefault();
     const formData = {
       email: event.target.email.value,
       password: event.target.password.value
     };
 
-    // Effettua la richiesta al server usando fetch
     try {
-      const response = await fetch('/api/login', {  // Assicurati che l'URL sia corretto
+      const response = await fetch('/api/login', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -21,9 +20,8 @@ function LoginPage() {
       });
 
       if (response.ok) {
-        const result = await response.json(); // Gestisce la risposta JSON
+        const result = await response.json();
         console.log('Login successful:', result);
-        // Qui puoi reindirizzare l'utente o fare altre operazioni post-login
       } else {
         throw new Error('Failed to login');
       }
@@ -60,26 +58,31 @@ function LoginPage() {
                   type="email"
                   autoComplete="email"
                   required
-                  className="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
+                  className="block w-full rounded-md border-0 px-2 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
                 />
               </div>
             </div>
 
             <div>
-              <div className="flex items-center justify-between">
-                <label htmlFor="password" className="block text-sm font-medium leading-6 text-gray-900">
-                  Password
-                </label>
-              </div>
-              <div className="mt-2">
+              <label htmlFor="password" className="block text-sm font-medium leading-6 text-gray-900">
+                Password
+              </label>
+              <div className="mt-2 flex items-center justify-between">
                 <input
                   id="password"
                   name="password"
-                  type="password"
+                  type={showPassword ? "text" : "password"}
                   autoComplete="current-password"
                   required
-                  className="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
+                  className="block w-full rounded-md border-0 px-2 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
                 />
+                  <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="ml-3 text-sm text-gray-600 hover:text-gray-900"
+                  >
+                  {showPassword ? 'Hide' : 'Show'}
+                </button>
               </div>
             </div>
 

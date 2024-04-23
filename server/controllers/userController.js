@@ -5,7 +5,7 @@ const jwt = require('jsonwebtoken');
 
 //registra utente
 exports.register = (req, res) => {
-    const { username, password, nome, cognome, address, email } = req.body;
+    const { username, password, nome, cognome, address, mail } = req.body;
 
     db.query('SELECT username FROM UTENTI WHERE username = ?', [username], async (err, results) => {
         if (err) {
@@ -18,11 +18,12 @@ exports.register = (req, res) => {
 
         const hashedPassword = await bcrypt.hash(password, 10); //(pw + n_rounds) tipo
 
-        db.query('INSERT INTO UTENTI SET ?', { username: username, password: hashedPassword, nome: nome, cognome: cognome, address: address, email: email, permesso: 0 }, (err, results) => {
+        db.query('INSERT INTO UTENTI SET ?', { username: username, password: hashedPassword, nome: nome, cognome: cognome, address: address, mail: mail, permesso: 0 }, (err, results) => {
             if (err) {
+                //print("errore nella query di inserimento utente");
                 return res.status(500).send(err);
             }
-
+            //print("utente inserito");
             res.status(201).send('User registered');
         });
     });
@@ -33,7 +34,7 @@ exports.login = (req, res) => {
     const { mail, password } = req.body;
 
     db.query('SELECT * FROM USERS WHERE mail = ?', [mail], async (err, results) => {
-        if (err || results.length === 0 || !(await bcrypt.compare(password, results[0].password))) {
+        if (err || results.length === 0 || !(await compare(password, results[0].password))) {
             return res.status(401).json({message:'Username or password is incorrect'});
         }
 

@@ -33,17 +33,18 @@ exports.register = (req, res) => {
 exports.login = (req, res) => {
     const { mail, password } = req.body;
     console.log("Login function started");
-    db.query('SELECT * FROM USERS WHERE mail = ?', [mail], async (err, results) => {
+    db.query('SELECT * FROM UTENTI WHERE mail = ?', [mail], async (err, results) => {
         if (err || results.length === 0 || !(await bcrypt.compare(password, results[0].password))) {
-            return res.status(401).json({message:'Username or password is incorrect'});
-            //return res.status(401).send('Username or password is incorrect');
+            console.log("errore nella query di login");
+            return res.status(401).json({message:'mail or password is incorrect'});
         }
 
         //IL SEGRETO dovrebbe essere una session key complessa
         const token = jwt.sign({ id: results[0].id }, 'YOUR_JWT_SECRET', { expiresIn: '1h' });
 
         //res.status(200).json({ token });
+        console.log("giusto");
+
         return res.status(200).json({message:'User logged', username:results.username});
-        //return res.status(200).send('User logged');
     });
 };

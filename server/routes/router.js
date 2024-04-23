@@ -8,6 +8,6 @@ const router = express.Router();
 router.route('/api/register').post(register)
 router.route('/api/products').get(getProductsFiltered)//.post(createProduct);
 router.route('/api/meanRatings').get(getRatings)
-router.route('/api/login').get(login)
+router.route('/api/login').post(login)
 
 module.exports = router;

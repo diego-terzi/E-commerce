@@ -9,6 +9,5 @@ router.route('/api/register').get(register)
 router.route('/api/products').get(getProductsFiltered)//.post(createProduct);
 router.route('/api/meanRatings').get(getRatings)
 router.route('/api/login').get(login)
-//router.route('/:id').get(getProductById).put(updateProduct).delete(deleteProduct);
 
 module.exports = router;

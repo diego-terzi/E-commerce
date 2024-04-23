@@ -6,7 +6,7 @@ const jwt = require('jsonwebtoken');
 //registra utente
 exports.register = (req, res) => {
     const { username, password, nome, cognome, address, mail } = req.body;
-
+    console.log("Register function started");
     db.query('SELECT username FROM UTENTI WHERE username = ?', [username], async (err, results) => {
         if (err) {
             return res.status(500).send(err);
@@ -20,10 +20,10 @@ exports.register = (req, res) => {
 
         db.query('INSERT INTO UTENTI SET ?', { username: username, password: hashedPassword, nome: nome, cognome: cognome, address: address, mail: mail, permesso: 0 }, (err, results) => {
             if (err) {
-                //print("errore nella query di inserimento utente");
+                console.error("errore nella query di inserimento utente");
                 return res.status(500).send(err);
             }
-            //print("utente inserito");
+            console.log("utente inserito");
             res.status(201).send('User registered');
         });
     });

@@ -35,6 +35,7 @@ exports.login = (req, res) => {
     db.query('SELECT * FROM USERS WHERE mail = ?', [mail], async (err, results) => {
         if (err || results.length === 0 || !(await bcrypt.compare(password, results[0].password))) {
             return res.status(401).json({message:'Username or password is incorrect'});
+            //return res.status(401).send('Username or password is incorrect');
         }
 
         //IL SEGRETO dovrebbe essere una session key complessa
@@ -42,5 +43,6 @@ exports.login = (req, res) => {
 
         //res.status(200).json({ token });
         return res.status(200).json({message:'User logged', userId:results.id});
+        //return res.status(200).send('User logged');
     });
 };

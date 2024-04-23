@@ -1,0 +1,45 @@
+//questo file contiene i metodi di interazione col database riguardanti gli utenti
+const db = require('../config/db');
+const bcrypt = require('bcrypt');
+const jwt = require('jsonwebtoken');
+
+//registra utente
+exports.register = (req, res) => {
+    const { username, password, nome, cognome, address, email } = req.body;
+
+    db.query('SELECT username FROM UTENTI WHERE username = ?', [username], async (err, results) => {
+        if (err) {
+            return res.status(500).send(err);
+        }
+
+        if (results.length > 0) {
+            return res.status(409).send('This username is already in use');
+        }
+
+        const hashedPassword = await bcrypt.hash(password, 10); //(pw + n_rounds) tipo
+
+        db.query('INSERT INTO UTENTI SET ?', { username: username, password: hashedPassword, nome: nome, cognome: cognome, address: address, email: email, permesso: 0 }, (err, results) => {
+            if (err) {
+                return res.status(500).send(err);
+            }
+
+            res.status(201).send('User registered');
+        });
+    });
+};
+
+//autentifica utente
+exports.login = (req, res) => {
+    const { username, password } = req.body;
+
+    db.query('SELECT * FROM USERS WHERE username = ?', [username], async (err, results) => {
+        if (err || results.length === 0 || !(await bcrypt.compare(password, results[0].password))) {
+            return res.status(401).send('Username or password is incorrect');
+        }
+
+        //IL SEGRETO dovrebbe essere una session key complessa
+        const token = jwt.sign({ id: results[0].id }, 'YOUR_JWT_SECRET', { expiresIn: '1h' });
+
+        res.status(200).json({ token });
+    });
+};

@@ -1,6 +1,7 @@
 const express = require('express');
 const { getProductsFiltered, getRatings } = require('../controllers/productController');
 const { register, login } = require('../controllers/userController');
+const { getCart } = require('../controllers/privateActionsController');
 
 const router = express.Router();
 
@@ -9,5 +10,6 @@ router.route('/api/products').get(getProductsFiltered)//.post(createProduct);
 router.route('/api/meanRatings').get(getRatings)
 router.route('/api/register').post(register)
 router.route('/api/login').post(login)
+router.route('/api/cart').get(getCart)  //NON SO SE SIA GET
 
 module.exports = router;

@@ -127,7 +127,7 @@ exports.getRatings = (req, res) => {
     });
 };
 
-exports.getChart = (req, res) => {
+exports.getCart = (req, res) => {
     const username = req.user.username; // Assumendo che l'username dell'utente loggato sia disponibile in req.user.username
 
     db.query('SELECT * FROM ordini WHERE username = ? AND comprato = 0', [username], (err, results) => {

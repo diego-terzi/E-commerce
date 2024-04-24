@@ -10,7 +10,7 @@ function CartPage() {
     async function fetchProducts() {
         try {
             const token = localStorage.getItem('token'); // Prendi il token salvato
-            const response = await axios.get('http://localhost:5000/api/cart', {
+            const response = await axios.post('http://localhost:5000/api/cart', {
               headers: {
                 'Authorization': `Bearer ${token}` // Inserisci il token nell'header di autorizzazione
               }

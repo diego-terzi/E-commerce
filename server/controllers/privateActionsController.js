@@ -4,9 +4,18 @@ const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 
 exports.getCart = (req, res) => {
-    const username = req.user.username; // Assumendo che l'username dell'utente loggato sia disponibile in req.user.username
+    const authHeader = req.headers['authorization'];
+    const token = authHeader && authHeader.split(' ')[1];
+    
+    if (token == null) return res.sendStatus(401);
+    
+    jwt.verify(token, 'YOUR_JWT_SECRET', (err, user) => {
+        if (err) return res.sendStatus(403);
+        req.user = user;
+        next();
+    });
 
-    db.query('SELECT * FROM ordini WHERE username = ? AND comprato = 0', [username], (err, results) => {
+    db.query('SELECT * FROM ordini WHERE username = ? AND comprato = 0', [user], (err, results) => {
         if (err) {
             console.error("Errore nella query di selezione degli ordini");
             return res.status(500).send(err);

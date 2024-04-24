@@ -1,44 +1,101 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import axios from 'axios';
+import ProductCart from '../components/ProductCart';
+
 
 function CartPage() {
+  const [products, setProducts] = useState([]);
+
+  useEffect(() => {
+    async function fetchProducts() {
+        try {
+            const url = 'http://localhost:5000/api/cart'; 
+            const response = await axios.get(url);
+            setProducts(response.data);
+        } catch (error) {
+            console.error('Failed to fetch products:', error);
+        }
+    }
+    fetchProducts();
+  });
+
+  const handleIncreaseQuantity = async (productId) => {
+    const product = products.find(p => p.id === productId); //cerco il prodotto con l'id passato
+    if (!product) return;
+
+    const newQuantity = product.quantity + 1;
+    try {
+      await axios.post('http://localhost:5000/api/cart/update', {
+        productId,
+        quantity: newQuantity
+      });
+
+      const updatedProducts = products.map(product => {
+        if (product.id === productId) {
+          return { ...product, quantity: newQuantity };
+        }
+        return product;
+      });
+
+      setProducts(updatedProducts);
+
+    } catch (error) {
+      console.error('Failed to update quantity:', error);
+    }
+  };
+
+  const handleDecreaseQuantity = async (productId) => {
+    const product = products.find(p => p.id === productId);
+    if (!product) return;
+  
+    // Controlla che la quantità non sia già al minimo (1 in questo caso)
+    if (product.quantity > 1) {
+      const newQuantity = product.quantity - 1;
+  
+      try {
+        await axios.post('http://localhost:5000/api/cart/update', {
+          productId,
+          quantity: newQuantity
+        });
+  
+        const updatedProducts = products.map(product => {
+          if (product.id === productId) {
+            return { ...product, quantity: newQuantity };
+          }
+          return product;
+        });
+  
+        setProducts(updatedProducts);
+  
+      } catch (error) {
+        console.error('Failed to decrease quantity:', error);
+      }
+    }
+  };
+
   return (
     <div className="bg-gray-100 h-screen py-8">
       <div className="container mx-auto px-4">
         <h1 className="text-2xl font-semibold mb-4">Shopping Cart</h1>
         <div className="flex flex-col md:flex-row gap-4">
-          <div className="md:w-3/4">
-            <div className="bg-white rounded-lg shadow-md p-6 mb-4">
-              <table className="w-full">
-                <thead>
-                  <tr>
-                    <th className="text-left font-semibold">Product</th>
-                    <th className="text-left font-semibold">Price</th>
-                    <th className="text-left font-semibold">Quantity</th>
-                    <th className="text-left font-semibold">Total</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td className="py-4">
-                      <div className="flex items-center">
-                        <img className="h-16 w-16 mr-4" src="https://via.placeholder.com/150" alt="Product image" />
-                        <span className="font-semibold">Product name</span>
-                      </div>
-                    </td>
-                    <td className="py-4">$19.99</td>
-                    <td className="py-4">
-                      <div className="flex items-center">
-                        <button className="border rounded-md py-2 px-4 mr-2">-</button>
-                        <span className="text-center w-8">1</span>
-                        <button className="border rounded-md py-2 px-4 ml-2">+</button>
-                      </div>
-                    </td>
-                    <td className="py-4">$19.99</td>
-                  </tr>
-                  {/* More product rows */}
-                </tbody>
-              </table>
+        <div className="md:w-3/4">
+          <div className="bg-white rounded-lg shadow-md p-6 mb-4">
+            <table className="w-full">
+              <tr>
+                <th className="text-left font-semibold">Product</th>
+                <th className="text-left font-semibold">Price</th>
+                 <th className="text-left font-semibold">Quantity</th>
+                 <th className="text-left font-semibold">Total</th>
+              </tr>
+            </table>
             </div>
+              <div className="product-list">
+                <div className="mt-6 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-8">
+                  {products.map(product => (  
+                    <ProductCart key={product.id} product={product} onIncreaseQuantity={() => handleIncreaseQuantity(product.id)} onDecreaseQuantity={() => handleDecreaseQuantity(product.id)}/>
+                  ))}
+                </div>
+              </div>
           </div>
           <div className="md:w-1/4">
             <div className="bg-white rounded-lg shadow-md p-6">

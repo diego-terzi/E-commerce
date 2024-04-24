@@ -35,7 +35,8 @@ function RegisterPage() {
   
         if (response.ok) {
           const result = await response.json();
-          console.log('Registration successful:', result);
+          localStorage.setItem('token', result.token);
+          console.log('Registration successful');
           setNotification({ message: 'Registrazione avvenuta con successo!', type: 'success' });
         } else {
           throw new Error('Failed to register');

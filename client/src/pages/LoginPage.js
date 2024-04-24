@@ -25,7 +25,8 @@ function LoginPage() {
   
       if (response.ok) {
         const result = await response.json();
-        console.log('Login successful:', result);
+        localStorage.setItem('token', result.token);
+        console.log('Login successful');
         setNotification({ message: 'Login effettuato con successo!', type: 'success' });
       } else {
         throw new Error('Login fallito');

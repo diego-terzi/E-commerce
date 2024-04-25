@@ -22,7 +22,7 @@ exports.getCart = (req, res) => {
         }
 
         console.log('User ID:', decoded.username);
-        db.query('SELECT * FROM ordini WHERE username = ? AND comprato = 0', [decoded.username], (err, results) => {
+        db.query('SELECT * FROM ordini WHERE username = ? AND comprato = 0', [decoded.username], (err, orders) => {
             if (err) {
                 console.error("Errore nella query di selezione degli ordini");
                 return res.status(500).send(err);

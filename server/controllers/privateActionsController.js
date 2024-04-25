@@ -1,30 +1,39 @@
-//questo file contiene i metodi di interazione col database riguardanti gli utenti registrati
 const db = require('../config/db');
-const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 
 exports.getCart = (req, res) => {
+    console.log('Getting cart');
     const authHeader = req.headers['authorization'];
-    const token = authHeader && authHeader.split(' ')[1];
-    
-    if (token == null) return res.sendStatus(401);
-    
-    jwt.verify(token, 'YOUR_JWT_SECRET', (err, user) => {
-        if (err) return res.sendStatus(403);
-        req.user = user;
-        next();
-    });
+    if (!authHeader) {
+        console.log('No authorization header');
+        return res.status(401).send('No authorization header');
+    }
 
-    db.query('SELECT * FROM ordini WHERE username = ? AND comprato = 0', [user], (err, results) => {
+    const token = authHeader.split(' ')[1];
+    if (!token) {
+        console.log('No token found in the authorization header');
+        return res.status(401).send('No token provided');
+    }
+
+    jwt.verify(token, 'YOUR_JWT_SECRET', (err, decoded) => {
         if (err) {
-            console.error("Errore nella query di selezione degli ordini");
-            return res.status(500).send(err);
+            console.log('Failed to authenticate token');
+            return res.sendStatus(403);
         }
 
-        if (results.length === 0) {
-            return res.status(404).json({message: 'No orders found for this user'});
-        }
+        console.log('User ID:', decoded.id);
+        db.query('SELECT * FROM ordini WHERE userId = ? AND comprato = 0', [decoded.id], (err, results) => {
+            if (err) {
+                console.error("Errore nella query di selezione degli ordini");
+                return res.status(500).send(err);
+            }
 
-        res.status(200).json({message: 'Orders retrieved successfully', orders: results});
+            if (results.length === 0) {
+                return res.status(404).json({message: 'No orders found for this user'});
+            }
+
+            res.status(200).json({message: 'Orders retrieved successfully', orders: results});
+        });
     });
 };
+

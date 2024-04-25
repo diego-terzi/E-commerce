@@ -10,10 +10,10 @@ function CartPage() {
     async function fetchProducts() {
         try {
             const token = localStorage.getItem('token'); // Prendi il token salvato
-            const response = await axios.post('http://localhost:5000/api/cart', {
-              headers: {
-                'Authorization': `Bearer ${token}` // Inserisci il token nell'header di autorizzazione
-              }
+            const response = await axios.post('http://localhost:5000/api/cart', {}, {
+                headers: {
+                    'Authorization': `Bearer ${token}` // Inserisci il token nell'header di autorizzazione
+                }
             });
             setProducts(response.data);
         } catch (error) {
@@ -22,7 +22,8 @@ function CartPage() {
     }
 
     fetchProducts();
-  },);
+}, []);
+
 
   const handleIncreaseQuantity = async (productId) => {
     const product = products.find(p => p.id === productId); //cerco il prodotto con l'id passato

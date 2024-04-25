@@ -25,11 +25,11 @@ function LoginPage() {
   
       if (response.ok) {
         const result = await response.json();
-        localStorage.setItem('token', result.token);
-        if (!token) {
+        localStorage.setItem('token', result.token);  // Memorizza il token nel localStorage
+        if (!result.token) {  // Verifica la presenza del token
           console.error('No token found');
           return; // Interrompe l'esecuzione se non c'è token
-      }
+        }
         console.log('Login successful');
         setNotification({ message: 'Login effettuato con successo!', type: 'success' });
       } else {

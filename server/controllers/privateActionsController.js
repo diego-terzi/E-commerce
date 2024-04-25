@@ -28,7 +28,7 @@ exports.getCart = (req, res) => {
                 return res.status(500).send(err);
             }
 
-            if (results.length === 0) {
+            if (orders.length === 0) {
                 return res.status(404).json({message: 'No orders found for this user'});
             }
 

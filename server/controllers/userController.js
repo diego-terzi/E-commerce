@@ -24,7 +24,7 @@ exports.register = (req, res) => {
                 return res.status(500).send(err);
             }
             console.log("utente inserito");
-            const token = jwt.sign({ id: results[0].id }, 'YOUR_JWT_SECRET', { expiresIn: '5h' }, { permesso: 0 });
+            const token = jwt.sign({ id: username, permesso: 0 }, 'YOUR_JWT_SECRET', { expiresIn: '5h' });
             res.status(200).json({ token });
         });
     });

@@ -32,7 +32,25 @@ exports.getCart = (req, res) => {
                 return res.status(404).json({message: 'No orders found for this user'});
             }
 
-            res.status(200).json(results);
+            // Get product details for each product in the cart
+            const productIds = orders.map(order => order.id);
+            db.query('SELECT * FROM PRODOTTI WHERE id IN (?)', [productIds], (err, products) => {
+                if (err) {
+                    console.error("Errore nella query di selezione dei prodotti");
+                    return res.status(500).send(err);
+                }
+
+                // Add quantity to product details
+                products.forEach(product => {
+                    const order = orders.find(order => order.id === product.id);
+                    product.quantita = order ? order.quantita : 0;
+                });
+
+                res.status(200).json(products);
+            });
+
+
+            //res.status(200).json({message: 'Orders retrieved successfully', orders: results});
         });
     });
 };

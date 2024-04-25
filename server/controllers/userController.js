@@ -37,7 +37,7 @@ exports.login = (req, res) => {
     db.query('SELECT * FROM UTENTI WHERE mail = ?', [mail], async (err, results) => {
         //console.log('stored mail:', results[0].mail);
         //console.log('Stored hash:', results[0].password);
-        //console.log('Provided password:', password);
+        console.log('username:', results[0].username);
 
         if (err || results.length === 0 || !(password === results[0].password)) {
             console.log("errore nel login");
@@ -45,7 +45,7 @@ exports.login = (req, res) => {
         }
 
         //IL SEGRETO dovrebbe essere una session key complessa
-        const token = jwt.sign({ id: results[0].id, permesso: 0 }, 'MY_JWT_SECRET', { expiresIn: '5h' });
+        const token = jwt.sign({ username: results[0].username, permesso: 0 }, 'MY_JWT_SECRET', { expiresIn: '5h' });
 
         console.log("utente autorizzato, mando il token");
         res.status(200).json({ token });

@@ -32,7 +32,7 @@ exports.getCart = (req, res) => {
                 return res.status(404).json({message: 'No orders found for this user'});
             }
 
-            res.status(200).json({message: 'Orders retrieved successfully', orders: results});
+            res.status(200).json(results);
         });
     });
 };

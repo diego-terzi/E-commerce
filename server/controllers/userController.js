@@ -24,7 +24,7 @@ exports.register = (req, res) => {
                 return res.status(500).send(err);
             }
             console.log("utente inserito");
-            const token = jwt.sign({ id: username, permesso: 0 }, 'YOUR_JWT_SECRET', { expiresIn: '5h' });
+            const token = jwt.sign({ id: username, permesso: 0 }, 'MY_JWT_SECRET', { expiresIn: '5h' });
             res.status(200).json({ token });
         });
     });
@@ -45,7 +45,7 @@ exports.login = (req, res) => {
         }
 
         //IL SEGRETO dovrebbe essere una session key complessa
-        const token = jwt.sign({ id: results[0].id, permesso: 0 }, 'YOUR_JWT_SECRET', { expiresIn: '5h' });
+        const token = jwt.sign({ id: results[0].id, permesso: 0 }, 'MY_JWT_SECRET', { expiresIn: '5h' });
 
         console.log("utente autorizzato, mando il token");
         res.status(200).json({ token });

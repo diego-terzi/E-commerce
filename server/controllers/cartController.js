@@ -21,7 +21,7 @@ exports.getCart = (req, res) => {
         }
 
         console.log('getting cart of user ID:', decoded.username);
-        console.log('sarbbe carino capire perche si avvia due volte:');
+        console.log('sarebbe carino capire perche si avvia due volte:');
         db.query('SELECT ordini.*, prodotti.* FROM ordini INNER JOIN prodotti ON ordini.id = prodotti.id WHERE ordini.username = ? AND ordini.comprato = 0', [decoded.username], (err, results) => {
             if (err) {
                 console.error("Errore nella query di selezione degli ordini");
@@ -70,7 +70,7 @@ exports.updateQuantityCart = (req, res) => {
             return res.sendStatus(403);
         }
 
-        console.log('User ID:', decoded.username);
+        console.log('Updating db:', decoded.username);
         if (quantita === 0) {
             // Se la quantità è 0, rimuovi il prodotto dal db
             db.query('DELETE FROM ordini WHERE id = ? AND username = ? AND comprato = 0', [codice_prodotto, decoded.username], (err, result) => {

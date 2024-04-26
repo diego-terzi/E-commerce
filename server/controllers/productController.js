@@ -103,7 +103,7 @@ exports.getProductsImproved = (req, res) => {
     });
 };
 
-//restituisce un array numeroValutazioni[id][valutazione] e ogni valore restituisce il conteggio
+//restituisce un array numeroValutazioni[id][valutazione] e ogni valore restituisce il conteggio    FORSE INUTILIZZATA
 exports.getRatings = (req, res) => {
     db.query("SELECT * FROM RATINGS", (err, results) => {
         if (err) {

@@ -33,7 +33,7 @@ function CartPage() {
     const newQuantity = product.quantity + 1;
     try {
       await axios.post('http://localhost:5000/api/cart/update', {
-        productId,
+        id: productId,
         quantity: newQuantity
       });
 
@@ -87,14 +87,17 @@ function CartPage() {
         <div className="flex flex-col md:flex-row gap-4">
         <div className="md:w-3/4">
           <div className="bg-white rounded-lg shadow-md p-6 mb-4">
-            <table className="w-full">
+          <table className="w-full">
+            <thead>
               <tr>
                 <th className="text-left font-semibold">Product</th>
+                <th className="text-left font-semibold">Code</th>
                 <th className="text-left font-semibold">Price</th>
-                 <th className="text-left font-semibold">Quantity</th>
-                 <th className="text-left font-semibold">Total</th>
+                <th className="text-left font-semibold">Quantity</th>
+                <th className="text-left font-semibold">Total</th>
               </tr>
-            </table>
+            </thead>
+          </table>
             </div>
               <div className="product-list">
                 <div className="mt-6 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-8">

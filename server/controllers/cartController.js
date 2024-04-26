@@ -21,7 +21,7 @@ exports.getCart = (req, res) => {
         }
 
         console.log('getting cart of user ID:', decoded.username);
-        console.log('sarbbe carino capire perche si avvia due volte:');
+        console.log('sarebbe carino capire perche si avvia due volte:');
         db.query('SELECT ordini.*, prodotti.* FROM ordini INNER JOIN prodotti ON ordini.id = prodotti.id WHERE ordini.username = ? AND ordini.comprato = 0', [decoded.username], (err, results) => {
             if (err) {
                 console.error("Errore nella query di selezione degli ordini");

@@ -63,6 +63,48 @@ exports.getProductsFiltered = (req, res) => {
     });
 };
 
+
+exports.getProductById = (req, res) => {
+    const productId = req.params.id;
+
+    let query = "SELECT * FROM PRODOTTI WHERE id = ?";
+    let queryParams = [productId];
+
+    db.query(query, queryParams, (err, product) => {
+        if (err) {
+            res.status(500).send(err);
+        } else {
+            db.query('SELECT * FROM RATINGS WHERE id = ?', [productId], (err, ratings) => {
+                if (err) {
+                    res.status(500).send(err);
+                } else {
+                    let ratingSum = 0;
+                    ratings.forEach(rating => {
+                        ratingSum += rating.valutazione;
+                    });
+
+                    // Calcola la media delle valutazioni per prodotto
+                    let averageRating = ratings.length ? ratingSum / ratings.length : 0;
+
+                    // Aggiungi la media delle valutazioni ai dati del prodotto
+                    if (product.length) {
+                        product[0].valutazioneMedia = averageRating;
+                        res.status(200).json(product[0]);
+                    } else {
+                        res.status(404).send({message: 'Product not found'});
+                    }
+                }
+            });
+        }
+    });
+};
+
+
+
+
+
+
+
 //poi togli Improved e elimina l'altra funzione      AL MOMENTO INUTILIZZATAAAAAAAAAA
 exports.getProductsImproved = (req, res) => {
     db.query("SELECT * FROM PRODOTTI", (err, products) => {

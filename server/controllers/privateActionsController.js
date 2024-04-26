@@ -53,7 +53,6 @@ exports.getCart = (req, res) => {
                 res.status(200).json(products);
             });
 
-
             //res.status(200).json({message: 'Orders retrieved successfully', orders: results});
         });
     });

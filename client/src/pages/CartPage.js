@@ -26,20 +26,20 @@ function CartPage() {
 }, []);
 
 
-  const handleIncreaseQuantity = async (productId) => {
-    const product = products.find(p => p.id === productId); //cerco il prodotto con l'id passato
+  const handleIncreaseQuantity = async (productCode) => {
+    const product = products.find(p => p.codice === productCode); //cerco il prodotto con l'id passato
     if (!product) return;
 
-    const newQuantity = product.quantity + 1;
+    const newQuantity = product.quantita + 1;
     try {
       await axios.post('http://localhost:5000/api/cart/update', {
-        id: productId,
-        quantity: newQuantity
+        codice: productCode,
+        quantita: newQuantity
       });
 
       const updatedProducts = products.map(product => {
-        if (product.id === productId) {
-          return { ...product, quantity: newQuantity };
+        if (product.codice === productCode) {
+          return { ...product, quantita: newQuantity };
         }
         return product;
       });
@@ -51,23 +51,23 @@ function CartPage() {
     }
   };
 
-  const handleDecreaseQuantity = async (productId) => {
-    const product = products.find(p => p.id === productId);
+  const handleDecreaseQuantity = async (productCode) => {
+    const product = products.find(p => p.codice === productCode);
     if (!product) return;
   
     // Controlla che la quantità non sia già al minimo (1 in questo caso)
-    if (product.quantity > 1) {
-      const newQuantity = product.quantity - 1;
+    if (product.quantita > 1) {
+      const newQuantity = product.quantita - 1;
   
       try {
         await axios.post('http://localhost:5000/api/cart/update', {
-          productId,
-          quantity: newQuantity
+          codice: productCode,
+          quantita: newQuantity
         });
   
         const updatedProducts = products.map(product => {
-          if (product.id === productId) {
-            return { ...product, quantity: newQuantity };
+          if (product.codice === productCode) {
+            return { ...product, quantita: newQuantity };
           }
           return product;
         });
@@ -91,7 +91,6 @@ function CartPage() {
             <thead>
               <tr>
                 <th className="text-left font-semibold">Product</th>
-                <th className="text-left font-semibold">Code</th>
                 <th className="text-left font-semibold">Price</th>
                 <th className="text-left font-semibold">Quantity</th>
                 <th className="text-left font-semibold">Total</th>
@@ -102,7 +101,7 @@ function CartPage() {
               <div className="product-list">
                 <div className="mt-6 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-8">
                   {products.map(product => (  
-                    <ProductCart key={product.id} product={product} onIncreaseQuantity={() => handleIncreaseQuantity(product.id)} onDecreaseQuantity={() => handleDecreaseQuantity(product.id)}/>
+                    <ProductCart key={product.id} product={product} onIncreaseQuantity={() => handleIncreaseQuantity(product.codice)} onDecreaseQuantity={() => handleDecreaseQuantity(product.codice)}/>
                   ))}
                 </div>
               </div>

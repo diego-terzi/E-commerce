@@ -99,9 +99,9 @@ function CartPage() {
             <div className="bg-white rounded-lg shadow-md p-6 mb-4">
               <div className="grid grid-cols-5 text-left font-semibold mb-4">
                 <div className="col-span-2">Product</div>
-                <div>Quantity</div>
-                <div>Price</div>
-                <div>Total</div>
+                <div className="col-span-1 text-center">Price</div>
+                <div className="col-span-1 text-center">Quantity</div>
+                <div className="col-span-1 text-center">Total</div>
               </div>
               {products.map(product => (
                 <ProductCart key={product.id} product={product} onIncreaseQuantity={() => handleIncreaseQuantity(product.codice)} onDecreaseQuantity={() => handleDecreaseQuantity(product.codice)}/>

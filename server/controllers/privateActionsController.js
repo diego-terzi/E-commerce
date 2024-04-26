@@ -34,8 +34,6 @@ exports.getCart = (req, res) => {
 
             // Get product details for each product in the cart
             const products = results.map(result => {
-                console.log('costo:', result.costo)
-                console.log('immagine:', result.immagine)
                 return {
                     id: result.id,
                     quantita: result.quantita,

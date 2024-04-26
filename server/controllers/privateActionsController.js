@@ -70,7 +70,7 @@ exports.updateQuantityCart = (req, res) => {
             return res.sendStatus(403);
         }
 
-        console.log('User ID:', decoded.username);
+        console.log('Updating db:', decoded.username);
         if (quantita === 0) {
             // Se la quantità è 0, rimuovi il prodotto dal db
             db.query('DELETE FROM ordini WHERE id = ? AND username = ? AND comprato = 0', [codice_prodotto, decoded.username], (err, result) => {

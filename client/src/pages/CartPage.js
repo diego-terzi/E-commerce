@@ -94,29 +94,21 @@ function CartPage() {
     <div className="bg-gray-100 h-screen py-8">
       <div className="container mx-auto px-4">
         <h1 className="text-2xl font-semibold mb-4">Shopping Cart</h1>
-        <div className="flex flex-col md:flex-row gap-4">
-        <div className="md:w-3/4">
-          <div className="bg-white rounded-lg shadow-md p-6 mb-4">
-          <table className="w-full">
-            <thead>
-              <tr>
-                <th className="text-left font-semibold">Product</th>
-                <th className="text-left font-semibold">Price</th>
-                <th className="text-left font-semibold">Quantity</th>
-                <th className="text-left font-semibold">Total</th>
-              </tr>
-            </thead>
-          </table>
-            </div>
-              <div className="product-list">
-                <div className="mt-6 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-8">
-                  {products.map(product => (  
-                    <ProductCart key={product.id} product={product} onIncreaseQuantity={() => handleIncreaseQuantity(product.codice)} onDecreaseQuantity={() => handleDecreaseQuantity(product.codice)}/>
-                  ))}
-                </div>
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div className="md:col-span-3">
+            <div className="bg-white rounded-lg shadow-md p-6 mb-4">
+              <div className="grid grid-cols-5 text-left font-semibold mb-4">
+                <div className="col-span-2">Product</div>
+                <div>Quantity</div>
+                <div>Price</div>
+                <div>Total</div>
               </div>
+              {products.map(product => (
+                <ProductCart key={product.id} product={product} onIncreaseQuantity={() => handleIncreaseQuantity(product.codice)} onDecreaseQuantity={() => handleDecreaseQuantity(product.codice)}/>
+              ))}
+            </div>
           </div>
-          <div className="md:w-1/4">
+          <div className="md:col-span-1">
             <div className="bg-white rounded-lg shadow-md p-6">
               <h2 className="text-lg font-semibold mb-4">Summary</h2>
               <div className="flex justify-between mb-2">

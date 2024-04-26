@@ -10,7 +10,7 @@ function ProductCard({ product, onIncreaseQuantity, onDecreaseQuantity}) {
           <span className="font-semibold">{product.nome}</span>
         </div>
       </td>
-      <td className="py-4">${product.prezzo}</td>
+      <td className="py-4">${product.costo}</td>
       <td className="py-4">
         <div className="flex items-center">
           <button className="border rounded-md py-2 px-4 mr-2" onClick={onDecreaseQuantity}>-</button>
@@ -18,7 +18,7 @@ function ProductCard({ product, onIncreaseQuantity, onDecreaseQuantity}) {
           <button className="border rounded-md py-2 px-4 ml-2" onClick={onIncreaseQuantity}>+</button>
         </div>
       </td>
-      <td className="py-4">{product.prezzo * product.quantita}</td>
+      <td className="py-4">{product.costo * product.quantita}</td>
     </tr>
   );
 }

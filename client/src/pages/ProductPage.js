@@ -11,15 +11,20 @@ function useQuery() {
 
 function ProductPage() {
     const [products, setProducts] = useState([]);
+    const [searchTerm, setSearchTerm] = useState('');
+    const [sortOrder, setSortOrder] = useState('');
     const query = useQuery();
-    const category = query.get('categoria'); // Ottenere il valore della categoria dall'URL
+    const category = query.get('categoria');
 
     useEffect(() => {
         async function fetchProducts() {
+            const params = new URLSearchParams();
+            if (category) params.append('categoria', category);
+            if (searchTerm) params.append('search', searchTerm);
+            if (sortOrder) params.append('sort', sortOrder);
+
             try {
-                const url = category 
-                    ? `http://localhost:5000/api/products?categoria=${category}`
-                    : 'http://localhost:5000/api/products'; // Usa il filtro di categoria se presente
+                const url = `http://localhost:5000/api/products?${params.toString()}`;
                 const response = await axios.get(url);
                 setProducts(response.data);
             } catch (error) {
@@ -28,12 +33,22 @@ function ProductPage() {
         }
 
         fetchProducts();
-    }, [category]); // Aggiungi category alle dipendenze per rifare la chiamata quando cambia
+    }, [category, searchTerm, sortOrder]);
 
     return (
-        <div className="product-list">
-            <div className="mt-6 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-8">
-                 {products.map(product => (  
+        <div>
+            <div className="flex justify-center mt-4">
+                <input type="text" placeholder="Cerca prodotti..." className="input input-bordered w-full max-w-xs"
+                       onChange={(e) => setSearchTerm(e.target.value)} />
+                <select onChange={(e) => setSortOrder(e.target.value)} className="select select-bordered ml-2">
+                    <option value="">Ordina Per</option>
+                    <option value="price_low_high">Prezzo Crescente</option>
+                    <option value="price_high_low">Prezzo Decrescente</option>
+                    <option value="rating_high_low">Migliori Recensioni</option>
+                </select>
+            </div>
+            <div className="product-list mt-6 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-8">
+                {products.map(product => (
                     <ProductCard key={product.id} product={product} onAddToCart={() => console.log('Add to cart', product)} />
                 ))}
             </div>

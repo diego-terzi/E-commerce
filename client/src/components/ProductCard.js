@@ -22,7 +22,6 @@ function ProductCard({ product, onAddToCart }) {
       </div>
     );
   }
-  
 
   return (
     <div key={product.id} className="group relative">

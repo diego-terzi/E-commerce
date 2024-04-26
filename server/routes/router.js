@@ -1,7 +1,7 @@
 const express = require('express');
 const { getProductsFiltered, getRatings } = require('../controllers/productController');
 const { register, login } = require('../controllers/userController');
-const { getCart, updateQuantityCart } = require('../controllers/privateActionsController');
+const { getCart, updateQuantityCart } = require('../controllers/cartController');
 
 const router = express.Router();
 

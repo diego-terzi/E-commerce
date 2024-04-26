@@ -1,66 +1,6 @@
 const db = require('../config/db');
 const jwt = require('jsonwebtoken');
 
-/*
-exports.getCart = (req, res) => {
-    console.log('Getting cart');
-    const authHeader = req.headers['authorization'];
-    if (!authHeader) {
-        console.log('No authorization header');
-        return res.status(401).send('No authorization header');
-    }
-
-    const token = authHeader.split(' ')[1];
-    if (!token) {
-        console.log('No token found in the authorization header');
-        return res.status(401).send('No token provided');
-    }
-
-    jwt.verify(token, 'YOUR_JWT_SECRET', (err, decoded) => {
-        if (err) {
-            console.log('Failed to authenticate token');
-            return res.sendStatus(403);
-        }
-
-        console.log('User ID:', decoded.username);
-        db.query('SELECT * FROM ordini WHERE username = ? AND comprato = 0', [decoded.username], (err, orders) => {
-            if (err) {
-                console.error("Errore nella query di selezione degli ordini");
-                return res.status(500).send(err);
-            }
-
-            if (orders.length === 0) {
-                return res.status(404).json({message: 'No orders found for this user'});
-            }
-
-            // Get product details for each product in the cart
-            const productIds = orders.map(order => order.id);
-            db.query('SELECT * FROM PRODOTTI WHERE id IN (?)', [productIds], (err, products) => {
-                if (err) {
-                    console.error("Errore nella query di selezione dei prodotti");
-                    return res.status(500).send(err);
-                }
-
-                // Add details to product
-                products.forEach(product => {
-                    const order = orders.find(order => order.id === product.id);
-                    product.quantita = order ? order.quantita : 0;
-                    product.costo = order ? order.costo : 0;
-                    console.log('quantita:', product.quantita);
-                    console.log('costo:', product.costo);
-                });
-
-                res.status(200).json(products);
-            });
-
-            //res.status(200).json({message: 'Orders retrieved successfully', orders: results});
-        });
-    });
-};
-
-
-*/
-
 exports.getCart = (req, res) => {
     console.log('Getting cart');
     const authHeader = req.headers['authorization'];
@@ -102,6 +42,7 @@ exports.getCart = (req, res) => {
                     costo: result.costo,
                     immagine: result.immagine,
                     nome: result.nome,
+                    codice: result.codice
                 };
             });
 
@@ -109,3 +50,57 @@ exports.getCart = (req, res) => {
         });
     });
 };
+
+exports.updateQuantityCart = (req, res) => {
+    const { codice: codice_prodotto, quantita: quantita } = req.body;
+    const authHeader = req.headers['authorization'];
+
+    if (!authHeader) {
+        console.log('No authorization header');
+        return res.status(401).send('No authorization header');
+    }
+
+    const token = authHeader.split(' ')[1];
+    if (!token) {
+        console.log('No token found in the authorization header');
+        return res.status(401).send('No token provided');
+    }
+
+    jwt.verify(token, 'YOUR_JWT_SECRET', (err, decoded) => {
+        if (err) {
+            console.log('Failed to authenticate token');
+            return res.sendStatus(403);
+        }
+
+        console.log('User ID:', decoded.username);
+        if (quantita === 0) {
+            // Se la quantità è 0, rimuovi il prodotto dal db
+            db.query('DELETE FROM ordini WHERE id = ? AND username = ? AND comprato = 0', [codice_prodotto, decoded.username], (err, result) => {
+                if (err) {
+                    console.error("Errore nella rimozione del prodotto dal carrello");
+                    return res.status(500).send(err);
+                }
+
+                if (result.affectedRows === 0) {
+                    return res.status(404).json({message: 'No such product in the cart for this user'});
+                }
+
+                res.status(200).json({message: 'Product removed from cart successfully'});
+            });
+        } else {
+            // Altrimenti, aggiorna la quantità del prodotto
+            db.query('UPDATE ordini SET quantita = ? WHERE codice = ? AND username = ? AND comprato = 0', [quantita, codice_prodotto, decoded.username], (err, result) => {
+                if (err) {
+                    console.error("Errore nell'aggiornamento della quantità del prodotto nel carrello");
+                    return res.status(500).send(err);
+                }
+
+                if (result.affectedRows === 0) {
+                    return res.status(404).json({message: 'No such product in the cart for this user'});
+                }
+
+                res.status(200).json({message: 'Product quantity updated successfully'});
+            });
+        }
+    });
+}

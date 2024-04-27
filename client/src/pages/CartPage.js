@@ -90,6 +90,10 @@ function CartPage() {
     }
   };
 
+  const calculateSubtotal = () => {
+    return products.reduce((total, product) => total + product.costo * product.quantita, 0).toFixed(2);
+  };
+
   return (
     <div className="bg-gray-100 h-screen py-8">
       <div className="container mx-auto px-4">
@@ -113,7 +117,7 @@ function CartPage() {
               <h2 className="text-lg font-semibold mb-4">Summary</h2>
               <div className="flex justify-between mb-2">
                 <span>Subtotal</span>
-                <span>$19.99</span>
+                <span>${calculateSubtotal()}</span>
               </div>
               <div className="flex justify-between mb-2">
                 <span>Taxes</span>
@@ -121,12 +125,12 @@ function CartPage() {
               </div>
               <div className="flex justify-between mb-2">
                 <span>Shipping</span>
-                <span>$0.00</span>
+                <span>$3.99</span>
               </div>
               <hr className="my-2" />
               <div className="flex justify-between mb-2">
                 <span className="font-semibold">Total</span>
-                <span className="font-semibold">$21.98</span>
+                <span className="font-semibold">${(parseFloat(calculateSubtotal()) + 1.99 + 3.99).toFixed(2)}</span>
               </div>
               <button className="bg-blue-500 text-white py-2 px-4 rounded-lg mt-4 w-full">Checkout</button>
             </div>

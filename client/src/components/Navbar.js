@@ -32,7 +32,7 @@ function Navbar() {
         localStorage.removeItem('token'); // Rimuovi il token dal localStorage
         localStorage.removeItem('username'); // Rimuovi il nome utente dal localStorage
         setIsLoggedIn(false);            // Aggiorna lo stato di login
-        navigate('/');                   // Reindirizza alla pagina principale
+        navigate('/login');                   // Reindirizza alla pagina principale
     };
 
     return (

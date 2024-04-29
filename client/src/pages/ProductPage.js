@@ -21,7 +21,7 @@ function ProductPage() {
         async function fetchProducts() {
             const params = new URLSearchParams();
             if (selectedCategory) params.append('categoria', selectedCategory);
-            if (sortOrder) params.append('sort', sortOrder);
+            if (sortOrder) params.append('sort', sortOrder);    // da implementare
 
             try {
                 const url = `http://localhost:5000/api/products?${params.toString()}`;

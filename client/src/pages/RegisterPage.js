@@ -40,6 +40,15 @@ function RegisterPage() {
         if (response.ok) {
           const result = await response.json();
           localStorage.setItem('token', result.token);
+          localStorage.setItem('username', result.username);
+        if (!result.username) {  // Verifica la presenza del nome utente
+          console.error('No username found');
+          return; // Interrompe l'esecuzione se non c'è nome utente
+        }
+        if (!result.token) {  // Verifica la presenza del token
+          console.error('No token found');
+          return; // Interrompe l'esecuzione se non c'è token
+        }
           emitLocalStorageChanged();
           console.log('Registration successful');
           setNotification({ message: 'Registrazione avvenuta con successo!', type: 'success' });

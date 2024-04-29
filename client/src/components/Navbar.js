@@ -12,7 +12,7 @@ function Navbar() {
             const token = localStorage.getItem('token');
             const storedUsername = localStorage.getItem('username'); // Assume 'username' is the key
             setIsLoggedIn(!!token);
-            setUsername(storedUsername || '');
+            setUsername(storedUsername);
         };
     
         //window.addEventListener('storage', checkLoginStatus); // Ascolta cambiamenti di localStorage da altre schede

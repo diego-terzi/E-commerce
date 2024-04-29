@@ -31,6 +31,10 @@ function LoginPage() {
         const result = await response.json();
         localStorage.setItem('token', result.token);  // Memorizza il token nel localStorage
         localStorage.setItem('username', result.username);
+        if (!result.username) {  // Verifica la presenza del nome utente
+          console.error('No username found');
+          return; // Interrompe l'esecuzione se non c'è nome utente
+        }
         if (!result.token) {  // Verifica la presenza del token
           console.error('No token found');
           return; // Interrompe l'esecuzione se non c'è token

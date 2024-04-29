@@ -5,11 +5,17 @@ import ProductCart from '../components/ProductCart';
 
 function CartPage() {
   const [products, setProducts] = useState([]);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
   
   useEffect(() => {
     async function fetchProducts() {
-        try {
-            const token = localStorage.getItem('token'); // Prendi il token salvato
+      const token = localStorage.getItem('token'); // Prendi il token salvato
+      if (!token) {
+        setIsLoggedIn(false);
+      } else {
+        setIsLoggedIn(true);
+      }
+      try {
             console.log('Token:', token);
             const response = await axios.post('http://localhost:5000/api/cart', {}, {
                 headers: {
@@ -17,6 +23,7 @@ function CartPage() {
                 }
             });
             setProducts(response.data);
+            console.log('(2 volet qua?');
         } catch (error) {
             console.error('Failed to fetch products:', error);
         }
@@ -93,6 +100,22 @@ function CartPage() {
   const calculateSubtotal = () => {
     return products.reduce((total, product) => total + product.costo * product.quantita, 0).toFixed(2);
   };
+
+  if (!isLoggedIn) {
+    return (
+      <div className="bg-gray-100 h-screen flex justify-center items-center">
+        <h1 className="text-xl font-semibold">Please log in first</h1>
+      </div>
+    );
+  }
+
+  if (products.length === 0 && isLoggedIn) {
+    return (
+      <div className="bg-gray-100 h-screen flex justify-center items-center">
+        <h1 className="text-xl font-semibold">Cart Empty</h1>
+      </div>
+    );
+  }
 
   return (
     <div className="bg-gray-100 h-screen py-8">

@@ -23,6 +23,10 @@ function RegisterPage() {
       address
     };
 
+    function emitLocalStorageChanged() {
+      window.dispatchEvent(new CustomEvent('localStorageChanged'));
+    }
+
     // Invio dei dati al server
     try {
         const response = await fetch('http://localhost:5000/api/register', {
@@ -36,6 +40,7 @@ function RegisterPage() {
         if (response.ok) {
           const result = await response.json();
           localStorage.setItem('token', result.token);
+          emitLocalStorageChanged();
           console.log('Registration successful');
           setNotification({ message: 'Registrazione avvenuta con successo!', type: 'success' });
         } else {

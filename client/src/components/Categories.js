@@ -1,4 +1,6 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
+
 
 function Categories() {
   const categories = [
@@ -15,14 +17,14 @@ function Categories() {
       <h1 className="text-3xl text-center font-bold mb-5">Scegli una categoria</h1>
       <div className="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-screen-md"> {/* Manteniamo la griglia 3x2 con larghezza massima */}
         {categories.map((category) => (
-          <a href={category.link} key={category.name} className="block">
-            <div className="relative overflow-hidden rounded-lg aspect-w-1 aspect-h-1"> {/* Utilizziamo aspect-w-1 e aspect-h-1 per mantenere il rapporto d'aspetto */}
-              <img src={category.imageUrl} alt={category.name} className=" w-70 h-40 object-cover object-center" /> {/* Utilizziamo object-cover per adattare l'immagine alle dimensioni dei quadrati */}
-              <div className="absolute bottom-0 left-0 bg-gray-900/75 text-white p-2 w-full text-lg text-center"> {/* Riduciamo la dimensione del testo e il padding */}
+          <Link to={category.link} key={category.name} className="block">
+            <div className="relative overflow-hidden rounded-lg aspect-w-1 aspect-h-1">
+              <img src={category.imageUrl} alt={category.name} className=" w-70 h-40 object-cover object-center" />
+              <div className="absolute bottom-0 left-0 bg-gray-900/75 text-white p-2 w-full text-lg text-center">
                 {category.name}
               </div>
             </div>
-          </a>
+          </Link>
         ))}
       </div>
     </div>

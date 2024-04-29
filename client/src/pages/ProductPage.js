@@ -1,4 +1,3 @@
-// src/pages/ProductPage.js
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
@@ -11,16 +10,17 @@ function useQuery() {
 
 function ProductPage() {
     const [products, setProducts] = useState([]);
-    const [searchTerm, setSearchTerm] = useState('');
     const [sortOrder, setSortOrder] = useState('');
+    const [selectedCategory, setSelectedCategory] = useState('');
+    const [isCategoryOpen, setIsCategoryOpen] = useState(false);
+    const [isSortOpen, setIsSortOpen] = useState(false);
     const query = useQuery();
-    const category = query.get('categoria');
+    const categoryQuery = query.get('categoria');
 
     useEffect(() => {
         async function fetchProducts() {
             const params = new URLSearchParams();
-            if (category) params.append('categoria', category);
-            if (searchTerm) params.append('search', searchTerm);
+            if (selectedCategory) params.append('categoria', selectedCategory);
             if (sortOrder) params.append('sort', sortOrder);
 
             try {
@@ -33,21 +33,45 @@ function ProductPage() {
         }
 
         fetchProducts();
-    }, [category, searchTerm, sortOrder]);
+    }, [selectedCategory, sortOrder]);
 
     return (
-        <div>
-            <div className="flex justify-center mt-4">
-                <input type="text" placeholder="Cerca prodotti..." className="input input-bordered w-full max-w-xs"
-                       onChange={(e) => setSearchTerm(e.target.value)} />
-                <select onChange={(e) => setSortOrder(e.target.value)} className="select select-bordered ml-2">
-                    <option value="">Ordina Per</option>
-                    <option value="price_low_high">Prezzo Crescente</option>
-                    <option value="price_high_low">Prezzo Decrescente</option>
-                    <option value="rating_high_low">Migliori Recensioni</option>
-                </select>
+        <div className="mt-8 relative px-6 sm:px-10 lg:px-12">
+            <div className="flex justify-center space-x-10 mb-10">
+                <div className="relative">
+                    <button id="categoryDropdownButton" data-dropdown-toggle="dropdownCategory" 
+                        className="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-base px-6 py-3 text-center inline-flex items-center" 
+                        type="button" onClick={() => setIsCategoryOpen(!isCategoryOpen)}>
+                        Scegli Categoria
+                        <svg className="w-4 h-4 ml-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+                            <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m1 1 4 4 4-4"/>
+                        </svg>
+                    </button>
+                    <div id="dropdownCategory" className={`z-10 ${isCategoryOpen ? '' : 'hidden'} absolute bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700`}>
+                        <ul className="py-2 text-sm text-gray-700 dark:text-gray-200" aria-labelledby="categoryDropdownButton">
+                            <li><a href="#" className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white" onClick={() => setSelectedCategory('cpu')}>CPU</a></li>
+                            <li><a href="#" className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white" onClick={() => setSelectedCategory('gpu')}>GPU</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div className="relative">
+                    <button id="sortDropdownButton" data-dropdown-toggle="dropdownSort" 
+                        className="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-base px-6 py-3 text-center inline-flex items-center" 
+                        type="button" onClick={() => setIsSortOpen(!isSortOpen)}>
+                        Ordina Prezzo
+                        <svg className="w-4 h-4 ml-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+                            <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m1 1 4 4 4-4"/>
+                        </svg>
+                    </button>
+                    <div id="dropdownSort" className={`z-10 ${isSortOpen ? '' : 'hidden'} absolute bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700`}>
+                        <ul className="py-2 text-sm text-gray-700 dark:text-gray-200" aria-labelledby="sortDropdownButton">
+                            <li><a href="#" className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white" onClick={() => setSortOrder('price_low_high')}>Prezzo Crescente</a></li>
+                            <li><a href="#" className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white" onClick={() => setSortOrder('price_high_low')}>Prezzo Decrescente</a></li>
+                        </ul>
+                    </div>
+                </div>
             </div>
-            <div className="product-list mt-6 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-8">
+            <div className="product-list grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-12">
                 {products.map(product => (
                     <ProductCard key={product.id} product={product} onAddToCart={() => console.log('Add to cart', product)} />
                 ))}

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect} from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';  // Assicurati che il percorso sia corretto
 import HomePage from './pages/HomePage';
@@ -11,6 +11,15 @@ import RegisterPage from './pages/RegisterPage';
 
 
 function App() {
+
+  // checkLog() è una funzione che lancia un evento personalizzato per vedere se era aperta una sessione
+  useEffect(() => {
+    function checkLog() {
+      window.dispatchEvent(new CustomEvent('checkLog'));
+    }
+    checkLog();
+  }, []);
+
   return (
     <Router>
       <Navbar />

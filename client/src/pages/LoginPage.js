@@ -13,6 +13,10 @@ function LoginPage() {
       mail,
       password,
     };
+     // Funzione per lanciare un evento personalizzato
+    function emitLocalStorageChanged() {
+      window.dispatchEvent(new CustomEvent('localStorageChanged'));
+    }
   
     try {
       const response = await fetch('http://localhost:5000/api/login', {
@@ -26,10 +30,12 @@ function LoginPage() {
       if (response.ok) {
         const result = await response.json();
         localStorage.setItem('token', result.token);  // Memorizza il token nel localStorage
+        localStorage.setItem('username', result.username);
         if (!result.token) {  // Verifica la presenza del token
           console.error('No token found');
           return; // Interrompe l'esecuzione se non c'è token
         }
+        emitLocalStorageChanged();  // Lancia l'evento personalizzato dopo aver salvato il token
         console.log('Login successful');
         setNotification({ message: 'Login effettuato con successo!', type: 'success' });
       } else {

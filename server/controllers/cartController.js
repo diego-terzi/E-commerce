@@ -118,7 +118,7 @@ exports.purchaseCart = (req, res) => {
         return res.status(401).send('No token provided');
     }
 
-    jwt.verify(token, 'YOUR_JWT_SECRET', (err, decoded) => {
+    jwt.verify(token, 'MY_JWT_SECRET', (err, decoded) => {
         if (err) {
             console.log('Failed to authenticate token');
             return res.sendStatus(403);

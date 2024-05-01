@@ -2,6 +2,7 @@
 const db = require('../config/db');
 const uuid = require('uuid');
 const jwt = require('jsonwebtoken');
+const nodemailer = require('nodemailer');
 
 //tutti i prodotti con valutazione media, eventualmente filtrati e ordinati per prezzo
 exports.getProductsFiltered = (req, res) => {
@@ -156,6 +157,44 @@ exports.addProductToCart = async (req, res) => {
 
             await db.query('INSERT INTO ordini SET ?', { codice: orderCode, id: productId, quantita: quantity, username: username, comprato: 0 });
         }
+
+
+
+        //inserire qua la parte della mail DA TOGLIERRE IN FUTURO
+        const [user] = await db.query('SELECT mail FROM utenti WHERE username = ?', [username]);
+        if (user.length === 0) {
+            console.log('No user found with the given username');
+            return res.status(404).send('No user found with the given username');
+        }
+        const userEmail = user[0].mail;
+        
+        const transporter = nodemailer.createTransport({
+            service: 'gmail', // sostituisci con il tuo provider di email
+            auth: {
+                user: 'assistance.interrupt21h@gmail.com', // sostituisci con la tua email
+                pass: 'MatteoDiego' // sostituisci con la tua password
+            }
+        });
+
+        const mailOptions = {
+            from: 'assistance.interrupt21h@gmail.com', // sostituisci con la tua email
+            to: userEmail, // l'email dell'utente
+            subject: 'Conferma aggiunta al carrello',
+            text: `Ciao ${username}, hai aggiunto ${productId} al carrello in quantità ${quantity}. Grazie per averci scelti!`
+        };
+
+        transporter.sendMail(mailOptions, (err, info) => {
+            if (err) {
+                console.log(err);
+            } else {
+                console.log('Email sent: ' + info.response);
+            }
+        });
+        //mail inviata
+
+
+
+
 
         res.status(200).json({ message: 'Order updated successfully' });
     } catch (err) {

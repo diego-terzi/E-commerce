@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
 import axios from 'axios';
 
@@ -9,19 +9,21 @@ function useQuery() {
 }
 
 function ProductPage() {
+    const query = useQuery();
+    const navigate = useNavigate(); // Utilizza useNavigate al posto di useHistory
+    const initialCategory = query.get('categoria');
+
     const [products, setProducts] = useState([]);
     const [sortOrder, setSortOrder] = useState('');
-    const [selectedCategory, setSelectedCategory] = useState('');
+    const [selectedCategory, setSelectedCategory] = useState(initialCategory || '');
     const [isCategoryOpen, setIsCategoryOpen] = useState(false);
     const [isSortOpen, setIsSortOpen] = useState(false);
-    //const query = useQuery();
-    //const categoryQuery = query.get('categoria');
 
     useEffect(() => {
         async function fetchProducts() {
             const params = new URLSearchParams();
             if (selectedCategory) params.append('categoria', selectedCategory);
-            if (sortOrder) params.append('sort', sortOrder);    // da implementare
+            if (sortOrder) params.append('sort', sortOrder);
 
             try {
                 const url = `http://localhost:5000/api/products?${params.toString()}`;
@@ -35,6 +37,16 @@ function ProductPage() {
         fetchProducts();
     }, [selectedCategory, sortOrder]);
 
+    useEffect(() => {
+        // Aggiorna l'URL quando cambia selectedCategory
+        const params = new URLSearchParams();
+        if (selectedCategory) {
+            params.append('categoria', selectedCategory);
+            navigate(`/products?${params.toString()}`, { replace: true });
+        } else {
+            navigate('/products', { replace: true });
+        }
+    }, [selectedCategory, navigate]);
     return (
         <div className="mt-8 relative px-6 sm:px-10 lg:px-12">
             <div className="flex justify-center space-x-10 mb-10">

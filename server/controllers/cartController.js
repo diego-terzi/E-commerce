@@ -1,3 +1,4 @@
+//questo file contiene i metodi di interazione col database riguardanti il carrello
 const db = require('../config/db');
 const jwt = require('jsonwebtoken');
 

@@ -1,4 +1,4 @@
-//questo file contiene i metodi di interazione col database riguardanti i prodotti
+//questo file contiene i metodi di interazione col database per stampare liste di prodotti
 const db = require('../config/db');
 
 //tutti i prodotti filtrati e con valutazione media
@@ -62,7 +62,6 @@ exports.getProductsFiltered = (req, res) => {
         }
     });
 };
-
 
 exports.getProductById = (req, res) => {
     const productId = req.params.id;

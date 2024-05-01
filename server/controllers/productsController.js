@@ -5,6 +5,7 @@ const db = require('../config/db');
 exports.getProductsFiltered = (req, res) => {
     const categoria = req.query.categoria;
     const priceRange = req.query.costo;
+    const sort = req.query.sort;
     let minPrice, maxPrice;
 
     if (priceRange) {
@@ -23,6 +24,10 @@ exports.getProductsFiltered = (req, res) => {
         //prende la prima se c era una categoria se no la seconda
         query += categoria ? " AND costo BETWEEN ? AND ?" : " WHERE costo BETWEEN ? AND ?";
         queryParams.push(minPrice, maxPrice);
+    }
+
+    if (sortPrice) {
+        query += " ORDER BY costo " + (sortPrice === 'asc' ? 'ASC' : 'DESC');
     }
 
     db.query(query, queryParams, (err, products) => {

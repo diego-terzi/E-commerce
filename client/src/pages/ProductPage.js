@@ -126,7 +126,7 @@ function ProductPage() {
             </div>
             <div className="product-list grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-12">
                 {products.map(product => (
-                    <ProductCard key={product.id} product={product}/> //onAddToCart={() => console.log('Add to cart', product)} />
+                    <ProductCard key={product.id} product={product} navigate={navigate} /> 
                 ))}
             </div>
         </div>

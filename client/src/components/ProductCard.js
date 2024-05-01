@@ -3,7 +3,7 @@ import '../styles.css';
 
 // modifica href per dire in che pagina andare
 
-function ProductCard({ product, onAddToCart }) {
+function ProductCard({ product, navigate }) {
 
   function StarRating({ rating }) {
     // Total number of stars for the rating
@@ -23,9 +23,13 @@ function ProductCard({ product, onAddToCart }) {
     );
   }
 
+  const handleClick = () => {
+    navigate(`/product/${product.id}`);
+  };
+
   return (
     <div key={product.id} className="group relative">
-      <div className="aspect-h-1 aspect-w-1 w-full overflow-hidden rounded-md bg-gray-200 lg:aspect-none group-hover:opacity-75 lg:h-80">
+      <div className="aspect-h-1 aspect-w-1 w-full overflow-hidden rounded-md bg-gray-200 lg:aspect-none group-hover:opacity-75 lg:h-80" onClick={handleClick}>
         <img
           src={product.immagine}
           alt={product.nome}
@@ -35,10 +39,7 @@ function ProductCard({ product, onAddToCart }) {
       <div className="mt-4 flex justify-between">
         <div>
           <h3 className="text-sm text-gray-700">
-            <a href={"href"}>
-              <span aria-hidden="true" className="absolute inset-0" />
               {product.nome}
-            </a>
           </h3>
           <StarRating rating={product.valutazioneMedia} />
         </div>

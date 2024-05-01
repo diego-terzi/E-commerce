@@ -26,8 +26,8 @@ exports.getProductsFiltered = (req, res) => {
         queryParams.push(minPrice, maxPrice);
     }
 
-    if (sortPrice) {
-        query += " ORDER BY costo " + (sortPrice === 'asc' ? 'ASC' : 'DESC');
+    if (sort) {
+        query += " ORDER BY costo " + (sort === 'asc' ? 'ASC' : 'DESC');
     }
 
     db.query(query, queryParams, (err, products) => {

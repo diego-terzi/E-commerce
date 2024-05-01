@@ -49,12 +49,13 @@ function ProductPage() {
                     </button>
                     <div id="dropdownCategory" className={`z-10 ${isCategoryOpen ? '' : 'hidden'} absolute bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700`}>
                         <ul className="py-2 text-sm text-gray-700 dark:text-gray-200" aria-labelledby="categoryDropdownButton">
-                            <li><a href="#" className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white" onClick={() => setSelectedCategory('CPU')}>CPU</a></li>
-                            <li><a href="#" className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white" onClick={() => setSelectedCategory('GPU')}>GPU</a></li>
-                            <li><a href="#" className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white" onClick={() => setSelectedCategory('alimentatori')}>Alimentatori</a></li>
-                            <li><a href="#" className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white" onClick={() => setSelectedCategory('MB')}>Schede Madri</a></li>
-                            <li><a href="#" className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white" onClick={() => setSelectedCategory('RAM')}>Memorie RAM</a></li>
-                            <li><a href="#" className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white" onClick={() => setSelectedCategory('SSD')}>SSD</a></li>
+                            <li><a href="#" className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white" onClick={() => { setSelectedCategory(''); setIsCategoryOpen(false); }}>Tutti i Prodotti</a></li>
+                            <li><a href="#" className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white" onClick={() => {setSelectedCategory('CPU'); setIsCategoryOpen(false);}}>CPU</a></li>
+                            <li><a href="#" className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white" onClick={() => {setSelectedCategory('GPU'); setIsCategoryOpen(false);}}>GPU</a></li>
+                            <li><a href="#" className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white" onClick={() => {setSelectedCategory('alimentatori'); setIsCategoryOpen(false);}}>Alimentatori</a></li>
+                            <li><a href="#" className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white" onClick={() => {setSelectedCategory('MB'); setIsCategoryOpen(false);}}>Schede Madri</a></li>
+                            <li><a href="#" className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white" onClick={() => {setSelectedCategory('RAM'); setIsCategoryOpen(false);}}>Memorie RAM</a></li>
+                            <li><a href="#" className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white" onClick={() => {setSelectedCategory('SSD'); setIsCategoryOpen(false);}}>SSD</a></li>
                         </ul>
                     </div>
                 </div>
@@ -69,8 +70,8 @@ function ProductPage() {
                     </button>
                     <div id="dropdownSort" className={`z-10 ${isSortOpen ? '' : 'hidden'} absolute bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700`}>
                         <ul className="py-2 text-sm text-gray-700 dark:text-gray-200" aria-labelledby="sortDropdownButton">
-                            <li><a href="#" className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white" onClick={() => setSortOrder('asc')}>Prezzo Crescente</a></li>
-                            <li><a href="#" className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white" onClick={() => setSortOrder('desc')}>Prezzo Decrescente</a></li>
+                            <li><a href="#" className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white" onClick={() => {setSortOrder('asc'); setIsSortOpen(false);}}>Prezzo Crescente</a></li>
+                            <li><a href="#" className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white" onClick={() => {setSortOrder('desc'); setIsSortOpen(false);}}>Prezzo Decrescente</a></li>
                         </ul>
                     </div>
                 </div>

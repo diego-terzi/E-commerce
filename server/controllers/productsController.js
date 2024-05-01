@@ -1,7 +1,9 @@
-//questo file contiene i metodi di interazione col database per stampare liste di prodotti
+//questo file contiene i metodi di interazione col database per stampare liste di prodotti e aggiungere al carrello
 const db = require('../config/db');
+const uuid = require('uuid');
+const jwt = require('jsonwebtoken');
 
-//tutti i prodotti filtrati e con valutazione media
+//tutti i prodotti con valutazione media, eventualmente filtrati e ordinati per prezzo
 exports.getProductsFiltered = (req, res) => {
     const categoria = req.query.categoria;
     const priceRange = req.query.costo;
@@ -68,6 +70,7 @@ exports.getProductsFiltered = (req, res) => {
     });
 };
 
+//manda le infroamzioni di un prodotto preciso
 exports.getProductById = (req, res) => {
     const productId = req.params.id;
 
@@ -103,7 +106,62 @@ exports.getProductById = (req, res) => {
     });
 };
 
+//aggiunge un prodotto al carrello
+exports.addProductToCart = async (req, res) => {
+    const productId = req.body.id;
+    const quantity = req.body.quantita;
+    let orderCode;
+    let isUnique = false;
 
+    //estraggo l username dal jwt
+    const authHeader = req.headers['authorization'];
+    if (!authHeader) {
+        console.log('No authorization header');
+        return res.status(401).send('No authorization header');
+    }
+
+    const token = authHeader.split(' ')[1];
+    if (!token) {
+        console.log('No token found in the authorization header');
+        return res.status(401).send('No token provided');
+    }
+
+    let username;
+    try {
+        const decoded = jwt.verify(token, 'MY_JWT_SECRET'); // sostituisci 'MY_JWT_SECRET' con la chiave segreta
+        username = decoded.username;
+    } catch (err) {
+        console.log('Failed to decode the token');
+        return res.status(401).send('Failed to decode the token');
+    }
+    //ora che l ho estratto aggiorno il db
+
+    try {
+        // Cerca un ordine esistente con lo stesso id del prodotto e non ancora acquistato
+        const [existingOrder] = await db.query('SELECT * FROM ordini WHERE id = ? AND username = ? AND comprato = 0', [productId, username]);
+
+        if (existingOrder.length > 0) {
+            // Se l'ordine esiste, aggiorna la quantità
+            await db.query('UPDATE ordini SET quantita = quantita + ? WHERE id = ? AND username = ? AND comprato = 0', [quantity, productId, username]);
+        } else {
+            // Se l'ordine non esiste, crea un nuovo ordine
+            while (!isUnique) { // genero un codice univoco per l'ordine
+                orderCode = uuid.v4();
+
+                const [rows] = await db.query('SELECT * FROM ordini WHERE codice = ?', [orderCode]);
+                if (rows.length === 0) {
+                    isUnique = true;
+                }
+            }
+
+            await db.query('INSERT INTO ordini SET ?', { codice: orderCode, id: productId, quantita: quantity, username: username, comprato: 0 });
+        }
+
+        res.status(200).json({ message: 'Order updated successfully' });
+    } catch (err) {
+        res.status(500).send(err);
+    }
+};
 
 
 

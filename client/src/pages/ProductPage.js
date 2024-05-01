@@ -14,8 +14,8 @@ function ProductPage() {
     const [selectedCategory, setSelectedCategory] = useState('');
     const [isCategoryOpen, setIsCategoryOpen] = useState(false);
     const [isSortOpen, setIsSortOpen] = useState(false);
-    const query = useQuery();
-    const categoryQuery = query.get('categoria');
+    //const query = useQuery();
+    //const categoryQuery = query.get('categoria');
 
     useEffect(() => {
         async function fetchProducts() {
@@ -49,13 +49,41 @@ function ProductPage() {
                     </button>
                     <div id="dropdownCategory" className={`z-10 ${isCategoryOpen ? '' : 'hidden'} absolute bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700`}>
                         <ul className="py-2 text-sm text-gray-700 dark:text-gray-200" aria-labelledby="categoryDropdownButton">
-                            <li><a href="#" className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white" onClick={() => { setSelectedCategory(''); setIsCategoryOpen(false); }}>Tutti i Prodotti</a></li>
-                            <li><a href="#" className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white" onClick={() => {setSelectedCategory('CPU'); setIsCategoryOpen(false);}}>CPU</a></li>
-                            <li><a href="#" className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white" onClick={() => {setSelectedCategory('GPU'); setIsCategoryOpen(false);}}>GPU</a></li>
-                            <li><a href="#" className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white" onClick={() => {setSelectedCategory('alimentatori'); setIsCategoryOpen(false);}}>Alimentatori</a></li>
-                            <li><a href="#" className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white" onClick={() => {setSelectedCategory('MB'); setIsCategoryOpen(false);}}>Schede Madri</a></li>
-                            <li><a href="#" className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white" onClick={() => {setSelectedCategory('RAM'); setIsCategoryOpen(false);}}>Memorie RAM</a></li>
-                            <li><a href="#" className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white" onClick={() => {setSelectedCategory('SSD'); setIsCategoryOpen(false);}}>SSD</a></li>
+                            <li>
+                                <button className="block w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white" onClick={() => { setSelectedCategory(''); setIsCategoryOpen(false); }}>
+                                    Tutti i Prodotti
+                                </button>
+                            </li>
+                            <li>
+                                <button className="block w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white" onClick={() => { setSelectedCategory('CPU'); setIsCategoryOpen(false); }}>
+                                    CPU
+                                </button>
+                            </li>
+                            <li>
+                                <button className="block w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white" onClick={() => { setSelectedCategory('GPU'); setIsCategoryOpen(false); }}>
+                                    GPU
+                                </button>
+                            </li>
+                            <li>
+                                <button className="block w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white" onClick={() => { setSelectedCategory('alimentatori'); setIsCategoryOpen(false); }}>
+                                    Alimentatori
+                                </button>
+                            </li>
+                            <li>
+                                <button className="block w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white" onClick={() => { setSelectedCategory('MB'); setIsCategoryOpen(false); }}>
+                                    Schede Madri
+                                </button>
+                            </li>
+                            <li>
+                                <button className="block w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white" onClick={() => { setSelectedCategory('RAM'); setIsCategoryOpen(false); }}>
+                                    Memorie RAM
+                                </button>
+                            </li>
+                            <li>
+                                <button className="block w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white" onClick={() => { setSelectedCategory('SSD'); setIsCategoryOpen(false); }}>
+                                    SSD
+                                </button>
+                            </li>
                         </ul>
                     </div>
                 </div>
@@ -70,15 +98,23 @@ function ProductPage() {
                     </button>
                     <div id="dropdownSort" className={`z-10 ${isSortOpen ? '' : 'hidden'} absolute bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700`}>
                         <ul className="py-2 text-sm text-gray-700 dark:text-gray-200" aria-labelledby="sortDropdownButton">
-                            <li><a href="#" className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white" onClick={() => {setSortOrder('asc'); setIsSortOpen(false);}}>Prezzo Crescente</a></li>
-                            <li><a href="#" className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white" onClick={() => {setSortOrder('desc'); setIsSortOpen(false);}}>Prezzo Decrescente</a></li>
+                            <li>
+                                <button className="block w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white" onClick={() => {setSortOrder('asc'); setIsSortOpen(false);}}>
+                                    Prezzo Crescente
+                                </button>
+                            </li>
+                            <li>
+                                <button className="block w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white" onClick={() => {setSortOrder('desc'); setIsSortOpen(false);}}>
+                                    Prezzo Decrescente
+                                </button>
+                            </li>
                         </ul>
                     </div>
                 </div>
             </div>
             <div className="product-list grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-12">
                 {products.map(product => (
-                    <ProductCard key={product.id} product={product} onAddToCart={() => console.log('Add to cart', product)} />
+                    <ProductCard key={product.id} product={product}/> //onAddToCart={() => console.log('Add to cart', product)} />
                 ))}
             </div>
         </div>

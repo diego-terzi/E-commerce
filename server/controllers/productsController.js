@@ -152,7 +152,7 @@ exports.addProductToCart = async (req, res) => {
             let [existingOrder] = await db.query('SELECT * FROM ordini WHERE id = ? AND username = ? AND comprato = 0', [productId, username]);
             console.log('query fatta');
             console.log(existingOrder);
-            if (existingOrder.length > 0) {
+            if (existingOrder[0].length > 0) {
                 console.log('Updating the existing order');
                 await db.query('UPDATE ordini SET quantita = quantita + ? WHERE id = ? AND username = ? AND comprato = 0', [quantity, productId, username]);
             } else {
@@ -161,7 +161,7 @@ exports.addProductToCart = async (req, res) => {
                 while (!isUnique) {
                     orderCode = Math.floor(Math.random() * 2147483647);
                     let [ret] = await db.query('SELECT * FROM ordini WHERE codice = ?', [orderCode]);
-                    if (ret.length == 0) {
+                    if (ret[0].length == 0) {
                         isUnique = true;
                     }
                 }

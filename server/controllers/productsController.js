@@ -1,6 +1,6 @@
 //questo file contiene i metodi di interazione col database per stampare liste di prodotti e aggiungere al carrello
 const db = require('../config/db');
-const uuid = require('uuid');
+//const uuid = require('uuid');
 const jwt = require('jsonwebtoken');
 const nodemailer = require('nodemailer');
 
@@ -139,37 +139,40 @@ exports.addProductToCart = async (req, res) => {
     //ora che l ho estratto aggiorno il db
     try {
         // Cerca un ordine esistente con lo stesso id del prodotto e non ancora acquistato
-        try {
-            [existingOrder] = await db.query('SELECT * FROM ordini WHERE id = ? AND username = ? AND comprato = 0', [productId, username]);
-            // Se l'ordine esiste, aggiorna la quantità
-            console.log('Updating the existing order'); //debug
-            await db.query('UPDATE ordini SET quantita = quantita + ? WHERE id = ? AND username = ? AND comprato = 0', [quantity, productId, username]);
-        } catch (err) {
-            // Se l'ordine non esiste, crea un nuovo ordine
-            let isUnique = false;
-            let orderCode;
-            console.log('Creating a new code');  //debug
-            while (!isUnique) {
-                orderCode = Math.floor(Math.random() * 2147483647);
-                console.log('Checking the code:', orderCode);
-        
-                try {
-                    const [results] = await db.promise().query('SELECT * FROM ordini WHERE codice = ?', [orderCode]);
-                    if (results.length === 0) {
-                        console.log('Valid code found');
-                        isUnique = true;
-                    } else {
-                        console.log('query gone');
-                    }
-                } catch (err) {
-                    console.log('Error:', err);
-                }
-            }
-            console.log('Order code:', orderCode); //debug
 
-            await db.query('INSERT INTO ordini SET ?', { codice: orderCode, id: productId, quantita: quantity, username: username, comprato: 0 });
+
+
+
+
+
+
+
+        try {
+            let [existingOrder] = await db.query('SELECT * FROM ordini WHERE id = ? AND username = ? AND comprato = 0', [productId, username]);
+            if (existingOrder.length > 0) {
+                console.log('Updating the existing order');
+                await db.query('UPDATE ordini SET quantita = quantita + ? WHERE id = ? AND username = ? AND comprato = 0', [quantity, productId, username]);
+            } else {
+                let isUnique = false;
+                let orderCode;
+                while (!isUnique) {
+                    orderCode = Math.floor(Math.random() * 2147483647);
+                    let [ret] = await db.query('SELECT * FROM ordini WHERE codice = ?', [orderCode]);
+                    if (ret.length == 0) {
+                        isUnique = true;
+                    }
+                }
+                await db.query('INSERT INTO ordini SET ?', { codice: orderCode, id: productId, quantita: quantity, username: username, comprato: 0 });
+            }
+        } catch (err) {
+            console.log('bug ancora presenteeeeee');   //debug
+            return res.status(500).send('Database error');
         }
         console.log('Order added successfully');
+
+
+
+
 
 
 

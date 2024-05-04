@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom';
 import axios from 'axios';
 
 function ProductDetailPage() {
-  const { productId: id } = useParams();
+  const { id: id } = useParams();
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -12,7 +12,7 @@ function ProductDetailPage() {
     async function fetchProductDetails() {
       try {
         const response = await axios.get(`http://localhost:5000/api/product/${id}`);
-        setProduct(response.data); // Assumiamo che la risposta sia direttamente il dettaglio del prodotto
+        setProduct(response.data);
         setLoading(false);
       } catch (error) {
         console.error('Failed to fetch product details:', error);
@@ -67,20 +67,14 @@ function ProductDetailPage() {
                 ${product.costo.toFixed(2)}
               </p>
 
-              <div className="flex items-center gap-2 mt-2 sm:mt-0">
+              <div className="flex items-center gap-2 mt-2 sm:mt-0 ml-3">
                 <div className="flex items-center gap-1">
                   {[...Array(5)].map((_, index) => (
-                    <svg key={index} className={`w-4 h-4 ${index < product.averageRating ? 'text-yellow-300' : 'text-gray-300'}`} aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <svg key={index} className={`w-6 h-6 ${index < product.valutazioneMedia ? 'text-yellow-300' : 'text-gray-300'}`} aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="black" strokeWidth="0.5">
                       <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24h-7.19L12 2 9.19 9.24H2l5.46 4.73L5.82 21z" />
                     </svg>
                   ))}
                 </div>
-                <p className="text-sm font-medium leading-none text-gray-500">
-                  ({product.costo})
-                </p>
-                <a href="#" className="text-sm font-medium leading-none text-gray-900 underline hover:no-underline">
-                  {product.reviewsCount}
-                </a>
               </div>
             </div>
             <div className="mt-6 sm:gap-2 sm:items-center sm:flex sm:mt-8">

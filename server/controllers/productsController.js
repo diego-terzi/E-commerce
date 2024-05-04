@@ -149,9 +149,9 @@ exports.addProductToCart = async (req, res) => {
 
         try {
             console.log('cerco ', productId, username);
-            let [existingOrder] = await db.query('SELECT * FROM ordini WHERE id = ? AND username = ? AND comprato = 0', [productId, username]);
-            console.log('query fatta');
-            console.log(existingOrder);
+            let existingOrder = await db.query('SELECT * FROM ordini WHERE id = ? AND username = ? AND comprato = 0', [productId, username]);
+            console.log('query fatta'); 
+            console.log(existingOrder);/*
             if (existingOrder[0].length > 0) {
                 console.log('Updating the existing order');
                 await db.query('UPDATE ordini SET quantita = quantita + ? WHERE id = ? AND username = ? AND comprato = 0', [quantity, productId, username]);
@@ -166,7 +166,7 @@ exports.addProductToCart = async (req, res) => {
                     }
                 }
                 await db.query('INSERT INTO ordini SET ?', { codice: orderCode, id: productId, quantita: quantity, username: username, comprato: 0 });
-            }
+            }*/
         } catch (err) {
             console.log(err);
             console.log('bug ancora presenteeeeee');   //debug

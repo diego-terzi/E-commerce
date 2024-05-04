@@ -168,6 +168,7 @@ exports.addProductToCart = async (req, res) => {
                 await db.query('INSERT INTO ordini SET ?', { codice: orderCode, id: productId, quantita: quantity, username: username, comprato: 0 });
             }
         } catch (err) {
+            console.log(err);
             console.log('bug ancora presenteeeeee');   //debug
             return res.status(500).send('Database error');
         }

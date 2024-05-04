@@ -23,7 +23,7 @@ function CartPage() {
                 }
             });
             setProducts(response.data);
-            console.log('(2 volet qua?');
+            console.log('(2 volte qua');
         } catch (error) {
             console.error('Failed to fetch products:', error);
         }

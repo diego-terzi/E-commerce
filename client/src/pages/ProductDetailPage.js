@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 
 function ProductDetailPage() {
   const { id } = useParams();
   const [product, setProduct] = useState(null);
+  const navigate = useNavigate();
   const [quantita, setQuantita] = useState(1);  // Stato separato per la quantità
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -61,7 +62,8 @@ function ProductDetailPage() {
           'Authorization': `Bearer ${token}` // Assumiamo che l'API richieda un token di autenticazione nel header
         }
       });
-      //alert('Product added to cart!'); qua manda al catalogo con navigate
+      alert('Product added to cart!');
+      navigate('/products'); 
       console.log(response.data);
     } catch (error) {
       console.error('Error adding product to cart:', error);

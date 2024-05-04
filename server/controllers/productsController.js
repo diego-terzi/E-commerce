@@ -130,6 +130,7 @@ exports.addProductToCart = async (req, res) => {
 
     let username;
     try {
+        console.log('token:', token)
         const decoded = jwt.verify(token, 'MY_JWT_SECRET'); // sostituisci 'MY_JWT_SECRET' con la chiave segreta
         username = decoded.username;
     } catch (err) {

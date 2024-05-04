@@ -5,6 +5,7 @@ import axios from 'axios';
 function ProductDetailPage() {
   const { id } = useParams();
   const [product, setProduct] = useState(null);
+  const [quantita, setQuantita] = useState(1);  // Stato separato per la quantità
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -13,6 +14,7 @@ function ProductDetailPage() {
       try {
         const response = await axios.get(`http://localhost:5000/api/product/${id}`);
         setProduct(response.data);
+        setQuantita(1);  // Inizializza quantità quando i dati del prodotto vengono caricati
         setLoading(false);
       } catch (error) {
         console.error('Failed to fetch product details:', error);
@@ -37,17 +39,11 @@ function ProductDetailPage() {
   }
 
   const increaseQuantity = () => {
-    setProduct((prevProduct) => ({
-      ...prevProduct,
-      quantita: prevProduct.quantita + 1
-    }));
+    setQuantita(prevQuantita => prevQuantita + 1);
   };
 
   const decreaseQuantity = () => {
-    setProduct((prevProduct) => ({
-      ...prevProduct,
-      quantita: prevProduct.quantita > 1 ? prevProduct.quantita - 1 : 1
-    }));
+    setQuantita(prevQuantita => prevQuantita > 1 ? prevQuantita - 1 : 1);
   };
 
   const addToCart = async () => {
@@ -59,7 +55,7 @@ function ProductDetailPage() {
     try {
       const response = await axios.post('http://localhost:5000/api/cart/add',{
         id: product.id,
-        quantita: product.quantita
+        quantita: quantita  
       }, {
         headers: {
           'Authorization': `Bearer ${token}` // Assumiamo che l'API richieda un token di autenticazione nel header
@@ -105,7 +101,7 @@ function ProductDetailPage() {
             </div>
             <div className="mt-6 sm:gap-2 sm:items-center sm:flex sm:mt-8">
               <button className="border rounded-lg py-2.5 px-5 text-sm font-medium text-gray-900 focus:outline-none bg-white hover:bg-gray-100" onClick={decreaseQuantity}>-</button>
-              <span className="mx-3 text-sm font-bold">{product.quantita}</span>
+              <span className="mx-3 text-sm font-bold">{quantita}</span>
               <button className="border rounded-lg py-2.5 px-5 text-sm font-medium text-gray-900 focus:outline-none bg-white hover:bg-gray-100" onClick={increaseQuantity}>+</button>
               <button className="ml-8 flex items-center justify-center py-2.5 px-5 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 focus:z-10 focus:ring-4 focus:ring-gray-100" onClick={addToCart}>
                 Add to Cart

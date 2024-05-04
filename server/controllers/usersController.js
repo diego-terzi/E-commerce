@@ -34,13 +34,7 @@ exports.register = (req, res) => {
 exports.login = (req, res) => {
     const { mail, password } = req.body;
     console.log("Login function started");
-    //console.log("mail:", mail);
-    //console.log("password:", password);
     db.query('SELECT * FROM UTENTI WHERE mail = ?', [mail], async (err, results) => {
-        //console.log('stored mail:', results[0].mail);
-        //console.log('Stored hash:', results[0].password);
-        console.log('found username:', results[0].username);
-
         if (err || results.length === 0 || !(password === results[0].password)) {
             console.log("errore nel login");
             return res.status(401).json({message:'mail or password is incorrect'});

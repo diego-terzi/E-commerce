@@ -41,7 +41,7 @@ function ProductCard({ product, navigate }) {
           <h3 className="text-sm text-gray-700">
               {product.nome}
           </h3>
-          <StarRating rating={product.valutazioneMedia} />
+          <StarRating rating={product.valutazioneMedia.toFixed(1)} />
         </div>
         <p className="text-sm font-medium text-gray-900">${product.costo}</p>
       </div>

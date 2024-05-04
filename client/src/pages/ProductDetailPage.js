@@ -57,11 +57,10 @@ function ProductDetailPage() {
       return;
     }
     try {
-      const payload = {
+      const response = await axios.post('http://localhost:5000/api/cart/add',{
         id: product.id,
         quantita: product.quantita
-      };
-      const response = await axios.post('http://localhost:5000/api/cart/add', payload, {
+      }, {
         headers: {
           'Authorization': `Bearer ${token}` // Assumiamo che l'API richieda un token di autenticazione nel header
         }

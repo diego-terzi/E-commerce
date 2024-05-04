@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom';
 import axios from 'axios';
 
 function ProductDetailPage() {
-  const { id: id } = useParams();
+  const { id } = useParams();
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -50,6 +50,30 @@ function ProductDetailPage() {
     }));
   };
 
+  const addToCart = async () => {
+    const token = localStorage.getItem('token'); // Assumiamo che il token sia salvato in localStorage
+    if (!token) {
+      alert('Please log in to add items to your cart');
+      return;
+    }
+    try {
+      const payload = {
+        id: product.id,
+        quantita: product.quantita
+      };
+      const response = await axios.post('http://localhost:5000/api/cart/add', payload, {
+        headers: {
+          'Authorization': `Bearer ${token}` // Assumiamo che l'API richieda un token di autenticazione nel header
+        }
+      });
+      //alert('Product added to cart!'); qua manda al catalogo con navigate
+      console.log(response.data);
+    } catch (error) {
+      console.error('Error adding product to cart:', error);
+      alert('Failed to add product to cart.');
+    }
+  };
+
   return (
     <section className="py-8 bg-white md:py-16 antialiased">
       <div className="max-w-screen-xl px-4 mx-auto 2xl:px-0">
@@ -75,13 +99,16 @@ function ProductDetailPage() {
                     </svg>
                   ))}
                 </div>
+                <p className="text-sm font-medium leading-none text-gray-500">
+                  ({product.valutazioneMedia})
+                </p>
               </div>
             </div>
             <div className="mt-6 sm:gap-2 sm:items-center sm:flex sm:mt-8">
               <button className="border rounded-lg py-2.5 px-5 text-sm font-medium text-gray-900 focus:outline-none bg-white hover:bg-gray-100" onClick={decreaseQuantity}>-</button>
               <span className="mx-3 text-sm font-bold">{product.quantita}</span>
               <button className="border rounded-lg py-2.5 px-5 text-sm font-medium text-gray-900 focus:outline-none bg-white hover:bg-gray-100" onClick={increaseQuantity}>+</button>
-              <button className="ml-8 flex items-center justify-center py-2.5 px-5 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 focus:z-10 focus:ring-4 focus:ring-gray-100">
+              <button className="ml-8 flex items-center justify-center py-2.5 px-5 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 focus:z-10 focus:ring-4 focus:ring-gray-100" onClick={addToCart}>
                 Add to Cart
               </button>
             </div>

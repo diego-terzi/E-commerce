@@ -109,6 +109,7 @@ exports.getProductById = (req, res) => {
 
 //aggiunge un prodotto al carrello
 exports.addProductToCart = async (req, res) => {
+    print('received req add product to cart')
     const productId = req.body.id;
     const quantity = req.body.quantita;
     let orderCode;

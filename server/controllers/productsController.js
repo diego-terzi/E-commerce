@@ -3,6 +3,7 @@ const db = require('../config/db');
 //const uuid = require('uuid');
 const jwt = require('jsonwebtoken');
 const nodemailer = require('nodemailer');
+const util = require('util');
 
 //tutti i prodotti con valutazione media, eventualmente filtrati e ordinati per prezzo
 exports.getProductsFiltered = (req, res) => {
@@ -139,34 +140,28 @@ exports.addProductToCart = async (req, res) => {
     //ora che l ho estratto aggiorno il db
     try {
         // Cerca un ordine esistente con lo stesso id del prodotto e non ancora acquistato
-
-
-
-
-
-
-
-
+        db.query = util.promisify(db.query); // Ora db.query supporta le promesse
         try {
             console.log('cerco ', productId, username);
             let existingOrder = await db.query('SELECT * FROM ordini WHERE id = ? AND username = ? AND comprato = 0', [productId, username]);
             console.log('query fatta'); 
-            console.log(existingOrder);/*
-            if (existingOrder[0].length > 0) {
+            //console.log(existingOrder);
+            if (existingOrder.length > 0) {
                 console.log('Updating the existing order');
                 await db.query('UPDATE ordini SET quantita = quantita + ? WHERE id = ? AND username = ? AND comprato = 0', [quantity, productId, username]);
             } else {
+                console.log('Product not found in the cart, adding a new order');
                 let isUnique = false;
                 let orderCode;
                 while (!isUnique) {
                     orderCode = Math.floor(Math.random() * 2147483647);
-                    let [ret] = await db.query('SELECT * FROM ordini WHERE codice = ?', [orderCode]);
-                    if (ret[0].length == 0) {
+                    let ret = await db.query('SELECT * FROM ordini WHERE codice = ?', [orderCode]);
+                    if (ret.length == 0) {
                         isUnique = true;
                     }
                 }
                 await db.query('INSERT INTO ordini SET ?', { codice: orderCode, id: productId, quantita: quantity, username: username, comprato: 0 });
-            }*/
+            }/**/
         } catch (err) {
             console.log(err);
             console.log('bug ancora presenteeeeee');   //debug
@@ -174,15 +169,9 @@ exports.addProductToCart = async (req, res) => {
         }
         console.log('Order added successfully');
 
-
-
-
-
-
-
-        
+        /*
         //inserire qua la parte della mail DA TOGLIERRE IN FUTURO
-        const [user] = await db.query('SELECT mail FROM utenti WHERE username = ?', [username]);
+        const user = await db.query('SELECT mail FROM utenti WHERE username = ?', [username]);
         if (user.length === 0) {
             console.log('No user found with the given username');
             return res.status(404).send('No user found with the given username');
@@ -212,10 +201,7 @@ exports.addProductToCart = async (req, res) => {
             }
         });
         //mail inviata
-
-
-
-
+        */
 
         res.status(200).json({ message: 'Order updated successfully' });
     } catch (err) {

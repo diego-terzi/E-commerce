@@ -5,7 +5,7 @@ function ProductCart({ product, onIncreaseQuantity, onDecreaseQuantity }) {
         <img className="w-20 h-20 object-cover mr-4" src={product.immagine} alt={product.nome} />
         <span className="font-semibold">{product.nome}</span>
       </div>
-      <span className="col-span-1 text-center">${product.costo}</span>
+      <span className="col-span-1 text-center">${product.costo.toFixed(2)}</span>
       <div className="col-span-1 flex flex-col items-center justify-center">
         <div className="flex">
           <button className="border rounded-md py-1 px-3 text-sm" onClick={onDecreaseQuantity}>-</button>
@@ -13,7 +13,7 @@ function ProductCart({ product, onIncreaseQuantity, onDecreaseQuantity }) {
           <button className="border rounded-md py-1 px-3 text-sm" onClick={onIncreaseQuantity}>+</button>
         </div>
       </div>
-      <span className="col-span-1 text-center font-semibold">${product.costo * product.quantita}</span>
+      <span className="col-span-1 text-center font-semibold">${(product.costo * product.quantita).toFixed(2)}</span>
     </div>
   );
 }

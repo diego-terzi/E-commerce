@@ -1,4 +1,5 @@
 import React from 'react';
+import Title from '../components/Title';
 import AboutSection from '../components/AboutSection';
 import Categories from '../components/Categories';
 import TopProductsCarousel from '../components/TopProductsCarousel';
@@ -8,9 +9,10 @@ import Footer from '../components/Footer';
 function HomePage() {
     return (
         <div>
-            <AboutSection />
+            <Title />
             <TopProductsCarousel />
             <Categories />
+            <AboutSection />
             <ReviewsSection />
             <Footer />
         </div>

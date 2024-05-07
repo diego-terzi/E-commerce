@@ -6,7 +6,6 @@ function TopProductsCarousel() {
         "https://www.angolorotondo.it/cartotecnica/saratimages/blog_immagine_18.jpg",
         "https://angolorotondo.it/cartotecnica/saratimages/blog_immagine_17.jpg",
         "https://i1.adis.ws/i/canon/evolve_1?w=1440&h=720",
-        // Add more image paths as needed
     ];
 
     const goToPrev = () => {
@@ -22,8 +21,8 @@ function TopProductsCarousel() {
     };
 
     return (
-        <div id="animation-carousel" className="relative w-full flex justify-center items-center" style={{ height: '100vh' }}>
-            <div className="relative w-3/4 h-3/4 overflow-hidden rounded-lg shadow-lg bg-white" style={{ maxWidth: '600px' }}>
+        <div id="animation-carousel" className="relative w-full flex justify-center items-center" style={{ height: '50vh', margin: 10, padding: 0 }}>
+            <div className="relative w-full h-full overflow-hidden rounded-lg shadow-lg bg-white p-4" style={{ maxWidth: '800px' }}>
                 {images.map((src, index) => (
                     <div
                         key={src}
@@ -36,14 +35,14 @@ function TopProductsCarousel() {
                     </div>
                 ))}
             </div>
-            <button type="button" className="absolute top-1/2 transform -translate-y-1/2 left-3 z-30 flex items-center justify-center h-12 w-12 rounded-full bg-white shadow-md cursor-pointer focus:outline-none" onClick={goToPrev}>
-                <svg className="w-6 h-6 text-gray-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <button type="button" className="absolute top-1/2 transform -translate-y-1/2 left-1/4 z-19 flex items-center justify-center h-16 w-16 rounded-full bg-white shadow-md cursor-pointer focus:outline-none" onClick={goToPrev} style={{ marginLeft: '-30px', border: '1px solid #ddd' }}>
+                <svg className="w-8 h-8 text-gray-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" />
                 </svg>
                 <span className="sr-only">Previous</span>
             </button>
-            <button type="button" className="absolute top-1/2 transform -translate-y-1/2 right-3 z-30 flex items-center justify-center h-12 w-12 rounded-full bg-white shadow-md cursor-pointer focus:outline-none" onClick={goToNext}>
-                <svg className="w-6 h-6 text-gray-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <button type="button" className="absolute top-1/2 transform -translate-y-1/2 right-1/4 z-19 flex items-center justify-center h-16 w-16 rounded-full bg-white shadow-md cursor-pointer focus:outline-none" onClick={goToNext} style={{ marginRight: '-30px', border: '1px solid #ddd' }}>
+                <svg className="w-8 h-8 text-gray-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
                 </svg>
                 <span className="sr-only">Next</span>

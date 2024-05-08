@@ -22,7 +22,7 @@ function TopProductsCarousel() {
 
     return (
         <div className="relative w-full flex flex-col justify-center items-center" style={{ margin: 10, padding: 0 }}>
-            <h1 className="text-center mb-4" style={{ color: 'blue', fontSize: '3em' }}>Prodotti in evidenza</h1>
+            <h1 className="text-3xl text-center font-bold mb-5">Prodotti in evidenza</h1>
             <div id="animation-carousel" className="relative w-full flex flex-col justify-center items-center" style={{ height: '50vh' }}>
                 <div className="relative w-full h-full overflow-hidden rounded-lg shadow-lg bg-white p-4" style={{ maxWidth: '800px' }}>
                     {images.map((src, index) => (

@@ -110,7 +110,7 @@ exports.getProductById = (req, res) => {
 
 //aggiunge un prodotto al carrello
 exports.addProductToCart = async (req, res) => {
-    console.log('received req add product to cart')
+    console.log('Received req add product to cart')
     const productId = req.body.id;
     const quantity = req.body.quantita;
     let orderCode;
@@ -142,15 +142,11 @@ exports.addProductToCart = async (req, res) => {
         // Cerca un ordine esistente con lo stesso id del prodotto e non ancora acquistato
         db.query = util.promisify(db.query); // Ora db.query supporta le promesse
         try {
-            console.log('cerco ', productId, username);
             let existingOrder = await db.query('SELECT * FROM ordini WHERE id = ? AND username = ? AND comprato = 0', [productId, username]);
-            console.log('query fatta'); 
             //console.log(existingOrder);
             if (existingOrder.length > 0) {
-                console.log('Updating the existing order');
                 await db.query('UPDATE ordini SET quantita = quantita + ? WHERE id = ? AND username = ? AND comprato = 0', [quantity, productId, username]);
             } else {
-                console.log('Product not found in the cart, adding a new order');
                 let isUnique = false;
                 let orderCode;
                 while (!isUnique) {
@@ -164,12 +160,15 @@ exports.addProductToCart = async (req, res) => {
             }/**/
         } catch (err) {
             console.log(err);
-            console.log('bug ancora presenteeeeee');   //debug
             return res.status(500).send('Database error');
         }
         console.log('Order added successfully');
 
-        /*
+        
+
+
+
+
         //inserire qua la parte della mail DA TOGLIERRE IN FUTURO
         const user = await db.query('SELECT mail FROM utenti WHERE username = ?', [username]);
         if (user.length === 0) {
@@ -177,22 +176,26 @@ exports.addProductToCart = async (req, res) => {
             return res.status(404).send('No user found with the given username');
         }
         const userEmail = user[0].mail;
-        
+        console.log('trans');
         const transporter = nodemailer.createTransport({
-            service: 'gmail', // sostituisci con il tuo provider di email
+            service: 'gmail', // dovrebbe fare gia tutto da solo
+            host: 'smtp.gmail.com',
+            port: 587,
+            secure: false, // use SSL
             auth: {
                 user: 'assistance.interrupt21h@gmail.com', // sostituisci con la tua email
-                pass: 'MatteoDiego' // sostituisci con la tua password
+                pass: 'kmxb pwwd chbi mjbt' // sostituisci con la tua password
+                //kmxb pwwd chbi mjbt -> nodemailer
             }
         });
-
+        console.log('opts');
         const mailOptions = {
             from: 'assistance.interrupt21h@gmail.com', // sostituisci con la tua email
             to: userEmail, // l'email dell'utente
             subject: 'Conferma aggiunta al carrello',
-            text: `Ciao ${username}, hai aggiunto ${productId} al carrello in quantità ${quantity}. Grazie per averci scelti!`
+            text: `Ciao ${username}, hai aggiunto il prodotto ID:${productId} al carrello in quantità ${quantity}. Grazie per averci scelti!`
         };
-
+        console.log('send');
         transporter.sendMail(mailOptions, (err, info) => {
             if (err) {
                 console.log(err);
@@ -201,7 +204,11 @@ exports.addProductToCart = async (req, res) => {
             }
         });
         //mail inviata
-        */
+        
+
+
+
+
 
         res.status(200).json({ message: 'Order updated successfully' });
     } catch (err) {

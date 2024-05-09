@@ -6,8 +6,6 @@ import PayPalButton from '../components/PayPalButton';
 function CartPage() {
   const [products, setProducts] = useState([]);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [paypalReady] = useState(false);
-
   
   useEffect(() => {
     async function fetchProducts() {
@@ -157,11 +155,7 @@ function CartPage() {
                 <span className="font-semibold">Total</span>
                 <span className="font-semibold">${(parseFloat(calculateSubtotal()) + 1.99 + 3.99).toFixed(2)}</span>
               </div>
-                {paypalReady ? (
-                    <PayPalButton total={(parseFloat(calculateSubtotal()) + 1.99 + 3.99).toFixed(2)} />
-                ) : (
-                    <div>Loading PayPal...</div>
-                )}
+              <PayPalButton total={(parseFloat(calculateSubtotal()) + 1.99 + 3.99).toFixed(2)} />
             </div>
           </div>
         </div>

@@ -11,7 +11,7 @@ const PayPalButton = ({ total }) => {
             setIsSdkReady(true);
         } else {
             const script = document.createElement("script");
-            script.src = `https://www.paypal.com/sdk/js?client-id=YOUR_CLIENT_ID&currency=USD`;
+            script.src = `https://www.paypal.com/sdk/js?client-id=ATxpDDqVci_AuvspPXvVFyDB5onmd26fjKPaWf7juXDRdDRcTkvmTeezM-heOQ4grSQ97sbRnDruTEUh&currency=USD`;
             script.onload = () => setIsSdkReady(true);
             script.onerror = () => {
                 console.error('Failed to load the PayPal SDK. Please try again later.');

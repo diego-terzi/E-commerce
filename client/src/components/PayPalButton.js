@@ -1,0 +1,56 @@
+import React, { useEffect, useRef, useState } from 'react';
+
+const PayPalButton = ({ total }) => {
+    const paypalRef = useRef();
+    const [isSdkReady, setIsSdkReady] = useState(false);
+
+    // Carica dinamicamente lo script di PayPal solo una volta
+    useEffect(() => {
+        if (window.paypal) {
+            // Il SDK di PayPal è già caricato
+            setIsSdkReady(true);
+        } else {
+            const script = document.createElement("script");
+            script.src = `https://www.paypal.com/sdk/js?client-id=YOUR_CLIENT_ID&currency=USD`;
+            script.onload = () => setIsSdkReady(true);
+            script.onerror = () => {
+                console.error('Failed to load the PayPal SDK. Please try again later.');
+                alert('Failed to load the PayPal SDK. Please try again later.');
+            };
+            document.body.appendChild(script);
+        }
+    }, []);
+
+    useEffect(() => {
+        if (isSdkReady && paypalRef.current) {
+            window.paypal.Buttons({
+                createOrder: (data, actions) => {
+                    return actions.order.create({
+                        purchase_units: [{
+                            amount: {
+                                value: total.toString(), // Assicurati che 'total' sia un numero
+                            }
+                        }]
+                    });
+                },
+                onApprove: (data, actions) => {
+                    return actions.order.capture().then(details => {
+                        console.log('Payment Successful:', details);
+                        alert(`Thank you for your purchase, ${details.payer.name.given_name}!`);
+                        // Qui puoi aggiungere ulteriori azioni post-pagamento, come aggiornare lo stato dell'ordine
+                    });
+                },
+                onError: (err) => {
+                    console.error('Payment Error:', err);
+                    alert('Payment failed. Please try again.');
+                }
+            }).render(paypalRef.current);
+        }
+    }, [isSdkReady, total]);
+
+    return (
+        <div ref={paypalRef}></div>
+    );
+};
+
+export default PayPalButton;

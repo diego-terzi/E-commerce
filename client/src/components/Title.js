@@ -8,7 +8,7 @@ const logo = 'https://e7.pngegg.com/pngimages/768/54/png-clipart-nerd-logo-amity
         <div className="about-section flex items-center bg-white p-8">
             <img src={logo} alt="Logo" className="w-48 h-auto" />
             <div className="ml-8">
-                <h1 className="text-2xl font-bold">INTERRUPT-21H</h1>
+                <h1 className="text-2xl">INTERRUPT-21H</h1>
             </div>
         </div>
     );

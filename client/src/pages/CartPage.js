@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import ProductCart from '../components/ProductCart';
-
+import PayPalButton from '../components/PayPalButton';
 
 function CartPage() {
   const [products, setProducts] = useState([]);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [paypalReady] = useState(false);
+
   
   useEffect(() => {
     async function fetchProducts() {
@@ -137,8 +139,8 @@ function CartPage() {
           </div>
           <div className="md:col-span-1">
             <div className="bg-white rounded-lg shadow-md p-6">
-              <h2 className="text-lg font-semibold mb-4">Summary</h2>
-              <div className="flex justify-between mb-2">
+                <h2 className="text-lg font-semibold mb-4">Summary</h2>
+                <div className="flex justify-between mb-2">
                 <span>Subtotal</span>
                 <span>${calculateSubtotal()}</span>
               </div>
@@ -155,7 +157,11 @@ function CartPage() {
                 <span className="font-semibold">Total</span>
                 <span className="font-semibold">${(parseFloat(calculateSubtotal()) + 1.99 + 3.99).toFixed(2)}</span>
               </div>
-              <button className="bg-blue-500 text-white py-2 px-4 rounded-lg mt-4 w-full">Checkout</button>
+                {paypalReady ? (
+                    <PayPalButton total={(parseFloat(calculateSubtotal()) + 1.99 + 3.99).toFixed(2)} />
+                ) : (
+                    <div>Loading PayPal...</div>
+                )}
             </div>
           </div>
         </div>

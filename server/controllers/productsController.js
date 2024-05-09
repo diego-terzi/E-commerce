@@ -3,6 +3,10 @@ const db = require('../config/db');
 const jwt = require('jsonwebtoken');
 const nodemailer = require('nodemailer');
 const util = require('util');
+const dotenv = require('dotenv');
+
+dotenv.config();
+const { MAIL, PASSWORD } = process.env;
 
 //tutti i prodotti con valutazione media, eventualmente filtrati e ordinati per prezzo
 exports.getProductsFiltered = (req, res) => {
@@ -171,30 +175,30 @@ exports.addProductToCart = async (req, res) => {
         //inserire qua la parte della mail DA TOGLIERRE IN FUTURO
         const user = await db.query('SELECT mail FROM utenti WHERE username = ?', [username]);
         if (user.length === 0) {
-            console.log('No user found with the given username');
+            console.log('No user found with the given username', username);
             return res.status(404).send('No user found with the given username');
         }
         const userEmail = user[0].mail;
-        console.log('trans');
+        
         const transporter = nodemailer.createTransport({
             service: 'gmail', // dovrebbe fare gia tutto da solo
             host: 'smtp.gmail.com',
             port: 587,
             secure: false, // use SSL
             auth: {
-                user: 'assistance.interrupt21h@gmail.com', // sostituisci con la tua email
-                pass: 'kmxb pwwd chbi mjbt' // sostituisci con la tua password
+                user: MAIL, // sostituisci con la tua email
+                pass: PASSWORD // sostituisci con la tua password
                 //kmxb pwwd chbi mjbt -> nodemailer
             }
         });
-        console.log('opts');
+        
         const mailOptions = {
             from: 'assistance.interrupt21h@gmail.com', // sostituisci con la tua email
             to: userEmail, // l'email dell'utente
             subject: 'Conferma aggiunta al carrello',
             text: `Ciao ${username}, hai aggiunto il prodotto ID:${productId} al carrello in quantità ${quantity}. Grazie per averci scelti!`
         };
-        console.log('send');
+        
         transporter.sendMail(mailOptions, (err, info) => {
             if (err) {
                 console.log(err);

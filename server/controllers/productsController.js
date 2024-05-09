@@ -1,6 +1,5 @@
 //questo file contiene i metodi di interazione col database per stampare liste di prodotti e aggiungere al carrello
 const db = require('../config/db');
-//const uuid = require('uuid');
 const jwt = require('jsonwebtoken');
 const nodemailer = require('nodemailer');
 const util = require('util');

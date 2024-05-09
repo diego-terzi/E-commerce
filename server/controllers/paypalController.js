@@ -2,11 +2,10 @@
 const db = require('../config/db');
 const jwt = require('jsonwebtoken');
 const { v4: uuidv4 } = require('uuid');
+const dotenv = require('dotenv');
+const axios = require('axios');
 
-import axios from "axios";
-import { config } from "dotenv";
-
-config(); // load environment variables from . env file
+dotenv.config();
 const { CLIENT_ID, APP_SECRET } = process.env;
 const base = "https://api-m/.sandbox.paypal.com";
 

@@ -1,14 +1,13 @@
-// src/components/AboutSection.js
 import React from 'react';
+import logo from '../logo-final2.png';
 
 function AboutSection() {
-const logo = 'https://e7.pngegg.com/pngimages/768/54/png-clipart-nerd-logo-amity-university-dubai-child-glasses.png';  // Assicurati di sostituire con il percorso corretto
 
     return (
-        <div className="about-section flex items-center bg-white p-8">
-            <img src={logo} alt="Logo" className="w-48 h-auto" />
-            <div className="ml-8">
-                <h1 className="text-2xl">INTERRUPT-21H</h1>
+        <div className="about-section flex items-center bg-white p-8 justify-center">
+            <img src={logo} alt="Logo" className="w-56 h-auto" />
+            <div className="ml-8 text-center">
+                <h1 className="text-6xl font-roboto font-bold">Interrupt-21h: Tecnologia di Domani, Oggi</h1>
             </div>
         </div>
     );

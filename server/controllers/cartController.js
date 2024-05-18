@@ -128,7 +128,7 @@ exports.purchaseCart = (req, res) => {
         }
 
         console.log('Purchasing cart of user ID:', decoded.username);
-        db.query('UPDATE ordini SET comprato = 1 WHERE username = ? AND comprato = 0', [decoded.username], (err, result) => {
+        db.query('UPDATE ordini SET comprato = 1 WHERE username = ? AND comprato = 0', [decoded.username], async (err, result) => {
             if (err) {
                 console.error("Errore nell'acquisto del carrello");
                 return res.status(500).send(err);
@@ -137,6 +137,39 @@ exports.purchaseCart = (req, res) => {
             if (result.affectedRows === 0) {
                 return res.status(404).json({message: 'No orders found for this user'});
             }
+
+            const user = await db.query('SELECT mail FROM utenti WHERE username = ?', [username]);
+            if (user.length === 0) {
+                console.log('No user found with the given username', username);
+                return res.status(404).send('No user found with the given username');
+            }
+            const userEmail = user[0].mail;
+            
+            const transporter = nodemailer.createTransport({
+                service: 'gmail', // dovrebbe fare gia tutto da solo
+                host: 'smtp.gmail.com',
+                port: 587,
+                secure: false, // use SSL
+                auth: {  //recuperate da .env
+                    user: MAIL,
+                    pass: PASSWORD
+                }
+            });
+            
+            const mailOptions = {
+                from: 'assistance.interrupt21h@gmail.com',
+                to: userEmail,
+                subject: 'Conferma aggiunta al carrello',
+                text: `Ciao ${username}, hai aggiunto il prodotto ID:${productId} al carrello in quantità ${quantity}. Grazie per averci scelti!`
+            };
+            
+            transporter.sendMail(mailOptions, (err, info) => {
+                if (err) {
+                    console.log(err);
+                } else {
+                    console.log('Email sent: ' + info.response);
+                }
+            });
 
             res.status(200).json({message: 'Cart purchased successfully'});
         });

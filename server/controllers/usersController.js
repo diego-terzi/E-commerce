@@ -1,6 +1,6 @@
 //questo file contiene i metodi di interazione col database riguardanti gli utenti
 const db = require('../config/db');
-//const bcrypt = require('bcrypt');
+const bcrypt = require('bcrypt');
 const argon2 = require('argon2');
 const jwt = require('jsonwebtoken');
 const dotenv = require('dotenv');
@@ -21,8 +21,8 @@ exports.register = (req, res) => {
             return res.status(409).json({message:'Register failed, username already exists'});
         }
 
-        //const hashedPassword = await bcrypt.hash(password, 10); //(pw + n_rounds) tipo
-        const hashedPassword = await argon2.hash(password);
+        const hashedPassword = await bcrypt.hash(password, 10); //(pw + n_rounds) tipo
+        console.log("hashed password:", hashedPassword);
         db.query('INSERT INTO UTENTI SET ?', { username: username, password: hashedPassword, nome: nome, cognome: cognome, address: address, mail: mail, permesso: 0 }, (err, results) => {
             if (err) {
                 console.error("errore nella query di inserimento utente");
@@ -40,23 +40,16 @@ exports.login = (req, res) => {
     const { mail, password } = req.body;
     console.log("Login function started");
     db.query('SELECT * FROM UTENTI WHERE mail = ?', [mail], async (err, results) => {
-        /*if (err || results.length === 0 || !(password === results[0].password)) {
-            console.log("errore nel login");
-            return res.status(401).json({message:'mail or password is incorrect'});
-        }*/
-
         if (err || results.length === 0) {
-            console.log("errore nel login");
-            return res.status(401).json({message:'mail or password is incorrect'});
+            console.log("errore nel login a");
+            return res.status(401).json({message:'mail not found'});
         }
-
-        const match = await argon2.verify(results[0].password, password); // Compare password with hash
+        const match = await bcrypt.compare(password, results[0].password);
         if (!match) {
-            console.log("errore nel login");
+            console.log("errore nel login b");
             return res.status(401).json({message:'mail or password is incorrect'});
         }
 
-        //IL SEGRETO dovrebbe essere una session key complessa
         console.log("login per", results[0].username);
         const token = jwt.sign({ username: results[0].username, permesso: results[0].permesso }, JWT_SECRET, { expiresIn: '5h' });
 

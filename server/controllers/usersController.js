@@ -51,3 +51,20 @@ exports.login = (req, res) => {
         res.status(200).json({ token, username: results[0].username });
     });
 };
+
+//verifica se la sessione sia scaduta
+exports.verifyToken = (req, res) => {
+    const token = req.body.token;
+    if (!token) {
+        return res.status(401).json({ valid: false, message: 'No token provided.' });
+    }
+
+    jwt.verify(token, JWT_SECRET, (err, decoded) => {
+        if (err) {
+            return res.status(500).json({ valid: false, message: 'Failed to authenticate token.' });
+        }
+
+        // Se la verifica ha successo, restituisci un risultato positivo
+        res.json({ valid: true });
+    });
+};

@@ -222,8 +222,7 @@ exports.addProductToCart = async (req, res) => {
 
 
 
-
-
+/*
 //poi togli Improved e elimina l'altra funzione      AL MOMENTO INUTILIZZATAAAAAAAAAA
 exports.getProductsImproved = (req, res) => {
     db.query("SELECT * FROM PRODOTTI", (err, products) => {
@@ -286,4 +285,4 @@ exports.getRatings = (req, res) => {
             res.status(200).json(numeroValutazioni);
         }
     });
-};
+};*/

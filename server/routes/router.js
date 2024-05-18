@@ -16,7 +16,7 @@ router.route('/api/login').post(login)
 router.route('/api/cart').post(getCart)  //non si sa perche ci vuole post
 router.route('/api/cart/update').post(updateQuantityCart)
 router.route('/api/cart/add').post(addProductToCart)
-router.route('/api/paypal/token').post(generateAccessToken)
-router.route('/api/paypal/capture').post(capturePayment)
+//router.route('/api/paypal/token').post(generateAccessToken)
+//router.route('/api/paypal/capture').post(capturePayment)
 
 module.exports = router;

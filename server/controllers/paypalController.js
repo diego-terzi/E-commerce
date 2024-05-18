@@ -9,14 +9,6 @@ dotenv.config();
 const { CLIENT_ID, APP_SECRET } = process.env;
 const base = "https://api-m/.sandbox.paypal.com";
 
-// test route
-/*
-app.get("/test", async (req, res) => {
-    const data = await generateAccessToken();
-    console.log(data);
-    res.json(data);
-});*/
-
 
 //crea un ordine pp, lo manda a paypal e inoltra la risposta a chi ha fatto la richiesta
 exports.create_order = function(req, res) {
@@ -70,23 +62,6 @@ exports.complete_order = function(req, res) {
     });
 };
 
-
-
-
-//questa accetta un orderId e fa il capture del pagamento su pp
-/*export async function capturePayment(orderId) {
-    const accessToken = await generateAccessToken();
-    const url = `${base}/v2/checkout/orders/${orderId}/capture`;
-    const response = await axios.post(url, {
-        headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${accessToken}`,
-        },
-    });
-    const data = response.data;
-    console.log(data);
-    return data;
-}*/
 exports.capturePayment = function(req, res) {
     const orderId = req.body.orderId;
     generateAccessToken((error, accessToken) => {
@@ -112,22 +87,6 @@ exports.capturePayment = function(req, res) {
         });
     });
 }
-
-/*
-async function generateAccessToken() {
-    const response = await axios({
-        url: `${base}/v1/oauth2/token`,
-        method: "post",
-        data: {
-            grant_type: "client_credentials"
-        },
-        auth: {
-            username: CLIENT_ID,
-            password: APP_SECRET,
-        },
-    });
-    return response.data;
-}*/
 
 //CREDO NON SERVIRà EXPORTS
 //questa mi logga dentro pp come ecommerce

@@ -1,7 +1,6 @@
 //questo file contiene i metodi di interazione col database riguardanti gli utenti
 const db = require('../config/db');
 const bcrypt = require('bcrypt');
-const argon2 = require('argon2');
 const jwt = require('jsonwebtoken');
 const dotenv = require('dotenv');
 

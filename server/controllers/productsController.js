@@ -185,10 +185,9 @@ exports.addProductToCart = async (req, res) => {
             host: 'smtp.gmail.com',
             port: 587,
             secure: false, // use SSL
-            auth: {
-                user: MAIL, // sostituisci con la tua email
-                pass: PASSWORD // sostituisci con la tua password
-                //kmxb pwwd chbi mjbt -> nodemailer
+            auth: {  //recuperate da .env
+                user: MAIL,
+                pass: PASSWORD
             }
         });
         

@@ -1,11 +1,13 @@
 //questo file contiene i metodi di interazione col database riguardanti il carrello
 const db = require('../config/db');
 const jwt = require('jsonwebtoken');
+const nodemailer = require('nodemailer');
 const dotenv = require('dotenv');
 
 dotenv.config();
-const { JWT_SECRET } = process.env;
+const { MAIL, PASSWORD, JWT_SECRET } = process.env;
 
+//manda il carrello dell'utente
 exports.getCart = (req, res) => {
     const authHeader = req.headers['authorization'];
     if (!authHeader) {
@@ -54,6 +56,7 @@ exports.getCart = (req, res) => {
     });
 };
 
+//aggiorna la quantità di un prodotto nel carrello
 exports.updateQuantityCart = (req, res) => {
     const { codice: codice_prodotto, quantita: quantita } = req.body;
     const authHeader = req.headers['authorization'];
@@ -108,7 +111,8 @@ exports.updateQuantityCart = (req, res) => {
     });
 }
 
-exports.purchaseCart = (req, res) => {
+//Evacua il carrello e manda una mail di conferma
+exports.purchaseCart = async (req, res) => {
     const authHeader = req.headers['authorization'];
     if (!authHeader) {
         console.log('No authorization header');
@@ -128,6 +132,7 @@ exports.purchaseCart = (req, res) => {
         }
 
         console.log('Purchasing cart of user ID:', decoded.username);
+
         db.query('UPDATE ordini SET comprato = 1 WHERE username = ? AND comprato = 0', [decoded.username], async (err, result) => {
             if (err) {
                 console.error("Errore nell'acquisto del carrello");
@@ -138,18 +143,20 @@ exports.purchaseCart = (req, res) => {
                 return res.status(404).json({message: 'No orders found for this user'});
             }
 
-            const user = await db.query('SELECT mail FROM utenti WHERE username = ?', [username]);
+
+            //mando mail di conferma
+            const user = await db.query('SELECT mail FROM utenti WHERE username = ?', [decoded.username]);
             if (user.length === 0) {
-                console.log('No user found with the given username', username);
+                console.log('No user found with the given username', decoded.username);
                 return res.status(404).send('No user found with the given username');
             }
             const userEmail = user[0].mail;
             
             const transporter = nodemailer.createTransport({
-                service: 'gmail', // dovrebbe fare gia tutto da solo
+                service: 'gmail',
                 host: 'smtp.gmail.com',
                 port: 587,
-                secure: false, // use SSL
+                secure: false,
                 auth: {  //recuperate da .env
                     user: MAIL,
                     pass: PASSWORD
@@ -159,8 +166,14 @@ exports.purchaseCart = (req, res) => {
             const mailOptions = {
                 from: 'assistance.interrupt21h@gmail.com',
                 to: userEmail,
-                subject: 'Conferma aggiunta al carrello',
-                text: `Ciao ${username}, hai aggiunto il prodotto ID:${productId} al carrello in quantità ${quantity}. Grazie per averci scelti!`
+                subject: 'Carrello acquistato con successo!',
+                html: `
+                    <h1>Ciao ${decoded.username},</h1>
+                    <p>Hai acquistato con successo i prodotti nel carrello.</p>
+                    <p>Grazie per averci scelti! Siamo sempre a tua disposizione per qualsiasi necessità.</p>
+                    <p>Ti auguriamo una buona giornata!</p>
+                    <p><strong>Il team di Interrupt21h</strong></p>
+                `
             };
             
             transporter.sendMail(mailOptions, (err, info) => {

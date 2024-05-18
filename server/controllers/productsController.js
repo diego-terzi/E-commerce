@@ -1,12 +1,11 @@
 //questo file contiene i metodi di interazione col database per stampare liste di prodotti e aggiungere al carrello
 const db = require('../config/db');
 const jwt = require('jsonwebtoken');
-const nodemailer = require('nodemailer');
 const util = require('util');
 const dotenv = require('dotenv');
 
 dotenv.config();
-const { MAIL, PASSWORD, JWT_SECRET } = process.env;
+const { JWT_SECRET } = process.env;
 
 
 //tutti i prodotti con valutazione media, eventualmente filtrati e ordinati per prezzo

@@ -168,51 +168,6 @@ exports.addProductToCart = async (req, res) => {
         }
         console.log('Order added successfully');
 
-        
-
-
-
-
-        //inserire qua la parte della mail DA TOGLIERRE IN FUTURO
-        const user = await db.query('SELECT mail FROM utenti WHERE username = ?', [username]);
-        if (user.length === 0) {
-            console.log('No user found with the given username', username);
-            return res.status(404).send('No user found with the given username');
-        }
-        const userEmail = user[0].mail;
-        
-        const transporter = nodemailer.createTransport({
-            service: 'gmail', // dovrebbe fare gia tutto da solo
-            host: 'smtp.gmail.com',
-            port: 587,
-            secure: false, // use SSL
-            auth: {  //recuperate da .env
-                user: MAIL,
-                pass: PASSWORD
-            }
-        });
-        
-        const mailOptions = {
-            from: 'assistance.interrupt21h@gmail.com',
-            to: userEmail,
-            subject: 'Conferma aggiunta al carrello',
-            text: `Ciao ${username}, hai aggiunto il prodotto ID:${productId} al carrello in quantità ${quantity}. Grazie per averci scelti!`
-        };
-        
-        transporter.sendMail(mailOptions, (err, info) => {
-            if (err) {
-                console.log(err);
-            } else {
-                console.log('Email sent: ' + info.response);
-            }
-        });
-        //mail inviata
-        
-
-
-
-
-
         res.status(200).json({ message: 'Order updated successfully' });
     } catch (err) {
         console.log('Failed to add the product to the cart');

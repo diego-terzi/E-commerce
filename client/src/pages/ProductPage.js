@@ -50,7 +50,7 @@ function ProductPage() {
 
     return (
         <div className="mt-8 relative px-6 sm:px-10 lg:px-12">
-            <div className="flex justify-start items-center mb-10 space-x-10">
+            <div className="flex justify-center items-center mb-10 space-x-10">
                 <div className="relative">
                     <button id="categoryDropdownButton" data-dropdown-toggle="dropdownCategory" 
                         className="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-base px-6 py-3 text-center inline-flex items-center" 

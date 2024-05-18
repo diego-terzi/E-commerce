@@ -1,6 +1,7 @@
 //questo file contiene i metodi di interazione col database riguardanti gli utenti
 const db = require('../config/db');
-const bcrypt = require('bcrypt');
+//const bcrypt = require('bcrypt');
+const argon2 = require('argon2');
 const jwt = require('jsonwebtoken');
 const dotenv = require('dotenv');
 
@@ -17,11 +18,12 @@ exports.register = (req, res) => {
         }
 
         if (results.length > 0) {
-            return res.status(409).json({message:'Register failed'});
+            return res.status(409).json({message:'Register failed, username already exists'});
         }
 
         //const hashedPassword = await bcrypt.hash(password, 10); //(pw + n_rounds) tipo
-        db.query('INSERT INTO UTENTI SET ?', { username: username, password: password, nome: nome, cognome: cognome, address: address, mail: mail, permesso: 0 }, (err, results) => {
+        const hashedPassword = await argon2.hash(password);
+        db.query('INSERT INTO UTENTI SET ?', { username: username, password: hashedPassword, nome: nome, cognome: cognome, address: address, mail: mail, permesso: 0 }, (err, results) => {
             if (err) {
                 console.error("errore nella query di inserimento utente");
                 return res.status(500).send(err);
@@ -38,7 +40,18 @@ exports.login = (req, res) => {
     const { mail, password } = req.body;
     console.log("Login function started");
     db.query('SELECT * FROM UTENTI WHERE mail = ?', [mail], async (err, results) => {
-        if (err || results.length === 0 || !(password === results[0].password)) {
+        /*if (err || results.length === 0 || !(password === results[0].password)) {
+            console.log("errore nel login");
+            return res.status(401).json({message:'mail or password is incorrect'});
+        }*/
+
+        if (err || results.length === 0) {
+            console.log("errore nel login");
+            return res.status(401).json({message:'mail or password is incorrect'});
+        }
+
+        const match = await argon2.verify(results[0].password, password); // Compare password with hash
+        if (!match) {
             console.log("errore nel login");
             return res.status(401).json({message:'mail or password is incorrect'});
         }

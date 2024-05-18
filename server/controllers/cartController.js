@@ -108,7 +108,6 @@ exports.updateQuantityCart = (req, res) => {
     });
 }
 
-//QUESTA FUNZIONE è STATA GENERATA AUTOMATICAMENTE E NON è STATA CONTROLLATA
 exports.purchaseCart = (req, res) => {
     const authHeader = req.headers['authorization'];
     if (!authHeader) {

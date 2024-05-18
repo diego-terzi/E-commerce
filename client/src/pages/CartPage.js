@@ -39,6 +39,26 @@ function CartPage() {
     };
 }, []);
 
+const handleRemoveProduct = async (productCode) => {
+  const token = localStorage.getItem('token');
+  const newProducts = products.filter(p => p.codice !== productCode);
+  setProducts(newProducts); // Aggiornamento ottimistico dello stato
+
+  try {
+    await axios.post('http://localhost:5000/api/cart/remove', {
+      codice: productCode
+    }, {
+      headers: {
+        'authorization': `Bearer ${token}`
+      }
+    });
+  } catch (error) {
+    console.error('Failed to remove product:', error);
+    // Potresti voler gestire un rollback in caso di errore, ad esempio:
+    // fetchProducts(); // Ricarica i prodotti nel carrello
+  }
+};
+
 
 const handleIncreaseQuantity = async (productCode) => {
   const token = localStorage.getItem('token'); 
@@ -80,7 +100,7 @@ const handleDecreaseQuantity = async (productCode) => {
       quantita: newProducts[productIndex].quantita
     }, {
       headers: {
-        'authorization': `Bearer ${token}`
+        'authorization': `Bearer ${token}` 
       }
     });
   } catch (error) {
@@ -128,7 +148,8 @@ const calculateTotal = useCallback(() => {
                 <div className="col-span-1 text-center">Total</div>
               </div>
               {products.map(product => (
-                <ProductCart key={product.id} product={product} onIncreaseQuantity={() => handleIncreaseQuantity(product.codice)} onDecreaseQuantity={() => handleDecreaseQuantity(product.codice)}/>
+                <ProductCart key={product.id} product={product}     onRemoveProduct={() => handleRemoveProduct(product.codice)} 
+                onIncreaseQuantity={() => handleIncreaseQuantity(product.codice)} onDecreaseQuantity={() => handleDecreaseQuantity(product.codice)}/>
               ))}
             </div>
           </div>

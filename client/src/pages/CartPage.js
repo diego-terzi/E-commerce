@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import axios from 'axios';
 import ProductCart from '../components/ProductCart';
 import PayPalButton from '../components/PayPalButton';
@@ -90,9 +90,13 @@ const handleDecreaseQuantity = async (productCode) => {
   }
 };
 
-  const calculateSubtotal = () => {
-    return products.reduce((total, product) => total + product.costo * product.quantita, 0).toFixed(2);
-  };
+const calculateSubtotal = useCallback(() => {
+  return products.reduce((total, product) => total + product.costo * product.quantita, 0).toFixed(2);
+}, [products]); // Aggiungi le dipendenze di calculateSubtotal qui
+
+const calculateTotal = useCallback(() => {
+  return (parseFloat(calculateSubtotal()) + 1.99 + 3.99).toFixed(2);
+}, [calculateSubtotal]);
 
   if (!isLoggedIn) {
     return (
@@ -148,7 +152,7 @@ const handleDecreaseQuantity = async (productCode) => {
                 <span className="font-semibold">Total</span>
                 <span className="font-semibold">${(parseFloat(calculateSubtotal()) + 1.99 + 3.99).toFixed(2)}</span>
               </div>
-              <PayPalButton total={(parseFloat(calculateSubtotal()) + 1.99 + 3.99).toFixed(2)} />
+              <PayPalButton calculateTotal={calculateTotal} />
             </div>
           </div>
         </div>

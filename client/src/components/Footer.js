@@ -3,10 +3,10 @@ import React from 'react';
 
 function Footer() {
     return (
-        <footer className="bg-gray-800 text-white p-4 mt-8">
-            <div className="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-4">
+        <footer className="bg-gray-800 text-white p-4">
+            <div className="container items-start mx-auto grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                    <h3 className="font-bold text-lg">Contatti</h3>
+                    <h3 className="font-bold items-center text-lg">Contatti</h3>
                     <p>info@interrupt21h.com</p>
                     <p>+39 012 345 6789</p>
                 </div>

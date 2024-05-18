@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
+import axios from 'axios';
 
-const PayPalButton = ({ total }) => {
+const PayPalButton = ({ calculateTotal}) => {
     const paypalRef = useRef();
     const [isSdkReady, setIsSdkReady] = useState(false);
 
@@ -29,7 +30,24 @@ const PayPalButton = ({ total }) => {
         if (isSdkReady && paypalRef.current) {
             if (window.paypal) {
                 const paypalButtons = window.paypal.Buttons({
-                    createOrder: (data, actions) => {
+                    createOrder: async (data, actions) => {
+                        // Calcola il total qui
+                        const total = calculateTotal();
+
+                        try {
+                            const token = localStorage.getItem('token');
+                            await axios.post('http://localhost:5000/api/purchaseCart', {
+                                token
+                            }, {
+                                headers: {
+                                    'authorization': `Bearer ${token}`
+                                }
+                            });
+                            console.log('Database updated successfully');
+                        } catch (error) {
+                            console.error('Failed to update database:', error);
+                        }
+
                         return actions.order.create({
                             purchase_units: [{
                                 amount: {
@@ -63,6 +81,7 @@ const PayPalButton = ({ total }) => {
                 };
             }
         }
+    // eslint-disable-next-line
     }, [isSdkReady]);
 
     return (

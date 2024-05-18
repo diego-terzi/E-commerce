@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import logo from '../logo-geek.png';
 
@@ -7,64 +7,68 @@ function Navbar() {
     const [username, setUsername] = useState('');
     const navigate = useNavigate();
 
-    useEffect(() => {
-        const checkLoginStatus = async () => {
-            const token = localStorage.getItem('token');
-            const storedUsername = localStorage.getItem('username');
-
-            if (token) {
-                try {
-                    // Supponiamo di avere un endpoint per verificare il token
-                    const response = await fetch('http://localhost:5000/api/verifyToken', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                        },
-                        body: JSON.stringify({ token }),
-                    });
-
-                    if (response.ok) {
-                        const data = await response.json();
-                        if (data.valid) {
-                            setIsLoggedIn(true);
-                            setUsername(storedUsername);
-                        } else {
-                            handleLogout();
-                        }
-                    } else {
-                        handleLogout();
-                    }
-                } catch (error) {
-                    console.error('Errore nella verifica del token:', error);
-                    handleLogout();
-                }
-            } else {
-                setIsLoggedIn(false);
-                setUsername('');
-            }
-        };
-
-        checkLoginStatus();
-
-        const handleStorageChange = () => {
-            checkLoginStatus();
-        };
-
-        window.addEventListener('localStorageChanged', handleStorageChange);
-        window.addEventListener('checkLog', handleStorageChange);
-
-        return () => {
-            window.removeEventListener('localStorageChanged', handleStorageChange);
-            window.removeEventListener('checkLog', handleStorageChange);
-        };
-    }, []);
-
-    const handleLogout = () => {
+    const handleLogout = useCallback(() => { // Avvolgi handleLogout con useCallback
         localStorage.removeItem('token');
         localStorage.removeItem('username');
         setIsLoggedIn(false);
         navigate('/login');
-    };
+    }, [navigate]); // Aggiungi navigate come dipendenza
+
+    const checkLoginStatus = useCallback(async () => {
+        const token = localStorage.getItem('token');
+        const storedUsername = localStorage.getItem('username');
+    
+        if (token) {
+            try {
+                // Supponiamo di avere un endpoint per verificare il token
+                const response = await fetch('http://localhost:5000/api/verifyToken', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ token }),
+                });
+    
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.valid) {
+                        setIsLoggedIn(true);
+                        setUsername(storedUsername);
+                    } else {
+                        handleLogout();
+                    }
+                } else {
+                    handleLogout();
+                }
+            } catch (error) {
+                console.error('Errore nella verifica del token:', error);
+                handleLogout();
+            }
+        } else {
+            setIsLoggedIn(false);
+            setUsername('');
+        }
+    }, [handleLogout]);
+    
+    useEffect(() => {
+        checkLoginStatus();
+    
+        const intervalId = setInterval(checkLoginStatus, 5 * 60 * 1000); // 5 minuti in millisecondi
+    
+        const handleStorageChange = () => {
+            checkLoginStatus();
+        };
+    
+        window.addEventListener('localStorageChanged', handleStorageChange);
+        window.addEventListener('checkLog', handleStorageChange);
+    
+        return () => {
+            window.removeEventListener('localStorageChanged', handleStorageChange);
+            window.removeEventListener('checkLog', handleStorageChange);
+        
+            clearInterval(intervalId);
+        };
+    }, [checkLoginStatus]); // checkLoginStatus è ora memorizzata, quindi non cambierà ad ogni render
 
     return (
         <nav className="bg-white dark:bg-gray-900 fixed w-full z-20 top-0 start-0 border-b border-gray-200 dark:border-gray-600">

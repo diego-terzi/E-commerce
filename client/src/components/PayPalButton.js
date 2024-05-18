@@ -27,36 +27,43 @@ const PayPalButton = ({ total }) => {
 
     useEffect(() => {
         if (isSdkReady && paypalRef.current) {
-            const paypalButtons = window.paypal.Buttons({
-                createOrder: (data, actions) => {
-                    return actions.order.create({
-                        purchase_units: [{
-                            amount: {
-                                value: total.toString(), // Assicurati che 'total' sia un numero
-                            }
-                        }]
-                    });
-                },
-                onApprove: (data, actions) => {
-                    return actions.order.capture().then(details => {
-                        console.log('Payment Successful:', details);
-                        alert(`Thank you for your purchase, ${details.payer.name.given_name}!`);
-                        // Qui puoi aggiungere ulteriori azioni post-pagamento, come aggiornare lo stato dell'ordine
-                    });
-                },
-                onError: (err) => {
-                    console.error('Payment Error:', err);
-                    alert('Payment failed. Please try again.');
-                }
-            });
-
-            paypalButtons.render(paypalRef.current);
-
-            // Funzione di pulizia per distruggere i pulsanti PayPal
-            return () => paypalButtons.close();
+            if (window.paypal) {
+                const paypalButtons = window.paypal.Buttons({
+                    createOrder: (data, actions) => {
+                        return actions.order.create({
+                            purchase_units: [{
+                                amount: {
+                                    value: total.toString(),
+                                }
+                            }]
+                        }).catch(err => {
+                            console.error('Order creation error:', err);
+                        });
+                    },
+                    onApprove: (data, actions) => {
+                        return actions.order.capture().then(details => {
+                            console.log('Payment Successful:', details);
+                            alert(`Thank you for your purchase, ${details.payer.name.given_name}!`);
+                        }).catch(err => {
+                            console.error('Order capture error:', err);
+                        });
+                    },
+                    onError: (err) => {
+                        console.error('Payment Error:', err);
+                        alert('Payment failed. Please try again.');
+                    }
+                });
+    
+                paypalButtons.render(paypalRef.current);
+    
+                return () => {
+                    if (paypalButtons) {
+                        paypalButtons.close();
+                    }
+                };
+            }
         }
-    }, [isSdkReady, total]);
-
+    }, [isSdkReady]);
 
     return (
         <div ref={paypalRef}></div>

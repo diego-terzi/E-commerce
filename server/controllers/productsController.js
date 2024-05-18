@@ -6,7 +6,8 @@ const util = require('util');
 const dotenv = require('dotenv');
 
 dotenv.config();
-const { MAIL, PASSWORD } = process.env;
+const { MAIL, PASSWORD, JWT_SECRET } = process.env;
+
 
 //tutti i prodotti con valutazione media, eventualmente filtrati e ordinati per prezzo
 exports.getProductsFiltered = (req, res) => {
@@ -134,7 +135,7 @@ exports.addProductToCart = async (req, res) => {
 
     let username;
     try {
-        const decoded = jwt.verify(token, 'MY_JWT_SECRET'); // sostituisci 'MY_JWT_SECRET' con la chiave segreta
+        const decoded = jwt.verify(token, JWT_SECRET);
         username = decoded.username;
     } catch (err) {
         console.log('Failed to decode the token');
@@ -192,8 +193,8 @@ exports.addProductToCart = async (req, res) => {
         });
         
         const mailOptions = {
-            from: 'assistance.interrupt21h@gmail.com', // sostituisci con la tua email
-            to: userEmail, // l'email dell'utente
+            from: 'assistance.interrupt21h@gmail.com',
+            to: userEmail,
             subject: 'Conferma aggiunta al carrello',
             text: `Ciao ${username}, hai aggiunto il prodotto ID:${productId} al carrello in quantità ${quantity}. Grazie per averci scelti!`
         };

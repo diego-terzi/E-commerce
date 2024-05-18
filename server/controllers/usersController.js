@@ -2,6 +2,10 @@
 const db = require('../config/db');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
+const dotenv = require('dotenv');
+
+dotenv.config();
+const { JWT_SECRET } = process.env;
 
 //registra utente
 exports.register = (req, res) => {
@@ -23,7 +27,7 @@ exports.register = (req, res) => {
                 return res.status(500).send(err);
             }
             console.log("utente inserito");
-            const token = jwt.sign({ username: username, permesso: 0 }, 'MY_JWT_SECRET', { expiresIn: '5h' });
+            const token = jwt.sign({ username: username, permesso: 0 }, JWT_SECRET, { expiresIn: '5h' });
             res.status(200).json({ token, username: username});
         });
     });
@@ -41,7 +45,7 @@ exports.login = (req, res) => {
 
         //IL SEGRETO dovrebbe essere una session key complessa
         console.log("login per", results[0].username);
-        const token = jwt.sign({ username: results[0].username, permesso: results[0].permesso }, 'MY_JWT_SECRET', { expiresIn: '5h' });
+        const token = jwt.sign({ username: results[0].username, permesso: results[0].permesso }, JWT_SECRET, { expiresIn: '5h' });
 
         console.log("utente autorizzato, mando il token e l'username:", results[0].username);
         res.status(200).json({ token, username: results[0].username });

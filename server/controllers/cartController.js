@@ -1,6 +1,10 @@
 //questo file contiene i metodi di interazione col database riguardanti il carrello
 const db = require('../config/db');
 const jwt = require('jsonwebtoken');
+const dotenv = require('dotenv');
+
+dotenv.config();
+const { JWT_SECRET } = process.env;
 
 exports.getCart = (req, res) => {
     const authHeader = req.headers['authorization'];
@@ -15,7 +19,7 @@ exports.getCart = (req, res) => {
         return res.status(401).send('No token provided');
     }
 
-    jwt.verify(token, 'MY_JWT_SECRET', (err, decoded) => {
+    jwt.verify(token, JWT_SECRET, (err, decoded) => {
         if (err) {
             console.log('Failed to authenticate token');
             return res.sendStatus(403);
@@ -65,7 +69,7 @@ exports.updateQuantityCart = (req, res) => {
         return res.status(401).send('No token provided');
     }
 
-    jwt.verify(token, 'MY_JWT_SECRET', (err, decoded) => {
+    jwt.verify(token, JWT_SECRET, (err, decoded) => {
         if (err) {
             console.log('Failed to authenticate token');
             return res.sendStatus(403);
@@ -118,7 +122,7 @@ exports.purchaseCart = (req, res) => {
         return res.status(401).send('No token provided');
     }
 
-    jwt.verify(token, 'MY_JWT_SECRET', (err, decoded) => {
+    jwt.verify(token, JWT_SECRET, (err, decoded) => {
         if (err) {
             console.log('Failed to authenticate token');
             return res.sendStatus(403);

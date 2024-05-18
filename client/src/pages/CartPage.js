@@ -8,94 +8,87 @@ function CartPage() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   
   useEffect(() => {
+    let isMounted = true; // Flag per controllare il mount status
+
     async function fetchProducts() {
-      const token = localStorage.getItem('token'); // Prendi il token salvato
-      if (!token) {
-        setIsLoggedIn(false);
-      } else {
-        setIsLoggedIn(true);
-      }
-      try {
-            console.log('Token:', token);
-            const response = await axios.post('http://localhost:5000/api/cart', {}, {
-                headers: {
-                    'authorization': `Bearer ${token}` // Inserisci il token nell'header di autorizzazione
+        const token = localStorage.getItem('token');
+        if (!token) {
+            setIsLoggedIn(false);
+        } else {
+            setIsLoggedIn(true);
+            try {
+                console.log('Token:', token);
+                const response = await axios.post('http://localhost:5000/api/cart', {}, {
+                    headers: {
+                        'authorization': `Bearer ${token}`
+                    }
+                });
+                if (isMounted) {
+                    setProducts(response.data);
                 }
-            });
-            setProducts(response.data);
-            console.log('(2 volte qua');
-        } catch (error) {
-            console.error('Failed to fetch products:', error);
+            } catch (error) {
+                console.error('Failed to fetch products:', error);
+            }
         }
     }
 
     fetchProducts();
+
+    return () => {
+        isMounted = false; // Imposta il flag su false quando il componente si smonta
+    };
 }, []);
 
 
-  const handleIncreaseQuantity = async (productCode) => {
-    const token = localStorage.getItem('token'); // Prendi il token salvato
-    const product = products.find(p => p.codice === productCode); //cerco il prodotto con l'id passato
-    if (!product) return;
+const handleIncreaseQuantity = async (productCode) => {
+  const token = localStorage.getItem('token'); 
+  const productIndex = products.findIndex(p => p.codice === productCode); 
+  if (productIndex === -1) return;
 
-    const newQuantity = product.quantita + 1;
-    try {
-      await axios.post('http://localhost:5000/api/cart/update', {
-        codice: productCode,
-        quantita: newQuantity
-      }, {
-        headers: {
-          'authorization': `Bearer ${token}`  // Inserisci il token nell'header di autorizzazione
-        }
-      });
+  const newProducts = [...products];
+  newProducts[productIndex].quantita += 1;
+  setProducts(newProducts);  // Aggiornamento ottimistico dello stato
 
-      const updatedProducts = products.map(product => {
-        if (product.codice === productCode) {
-          return { ...product, quantita: newQuantity };
-        }
-        return product;
-      });
-
-      setProducts(updatedProducts);
-
-    } catch (error) {
-      console.error('Failed to update quantity:', error);
-    }
-  };
-
-  const handleDecreaseQuantity = async (productCode) => {
-    const token = localStorage.getItem('token'); // Prendi il token salvato
-    const product = products.find(p => p.codice === productCode);
-    if (!product) return;
-  
-    // Controlla che la quantità non sia già al minimo (1 in questo caso)
-    if (product.quantita > 1) {
-      const newQuantity = product.quantita - 1;
-  
-      try {
-        await axios.post('http://localhost:5000/api/cart/update', {
-          codice: productCode,
-          quantita: newQuantity
-        }, {
-          headers: {
-            'authorization': `Bearer ${token}`  // Inserisci il token nell'header di autorizzazione
-          }
-        });
-  
-        const updatedProducts = products.map(product => {
-          if (product.codice === productCode) {
-            return { ...product, quantita: newQuantity };
-          }
-          return product;
-        });
-  
-        setProducts(updatedProducts);
-  
-      } catch (error) {
-        console.error('Failed to decrease quantity:', error);
+  try {
+    await axios.post('http://localhost:5000/api/cart/update', {
+      codice: productCode,
+      quantita: newProducts[productIndex].quantita
+    }, {
+      headers: {
+        'authorization': `Bearer ${token}`
       }
-    }
-  };
+    });
+  } catch (error) {
+    console.error('Failed to update quantity:', error);
+    newProducts[productIndex].quantita -= 1;  // Ripristina la quantità in caso di errore
+    setProducts(newProducts);
+  }
+};
+
+const handleDecreaseQuantity = async (productCode) => {
+  const token = localStorage.getItem('token'); 
+  const productIndex = products.findIndex(p => p.codice === productCode); 
+  if (productIndex === -1 || products[productIndex].quantita === 1) return;  // Previene la diminuzione sotto 1
+
+  const newProducts = [...products];
+  newProducts[productIndex].quantita -= 1;
+  setProducts(newProducts);  // Aggiornamento ottimistico dello stato
+
+  try {
+    await axios.post('http://localhost:5000/api/cart/update', {
+      codice: productCode,
+      quantita: newProducts[productIndex].quantita
+    }, {
+      headers: {
+        'authorization': `Bearer ${token}`
+      }
+    });
+  } catch (error) {
+    console.error('Failed to decrease quantity:', error);
+    newProducts[productIndex].quantita += 1;  // Ripristina la quantità in caso di errore
+    setProducts(newProducts);
+  }
+};
 
   const calculateSubtotal = () => {
     return products.reduce((total, product) => total + product.costo * product.quantita, 0).toFixed(2);
@@ -136,7 +129,7 @@ function CartPage() {
             </div>
           </div>
           <div className="md:col-span-1">
-            <div className="bg-white rounded-lg shadow-md p-6">
+            <div className="bg-white rounded-lg shadow-md p-6 z-20">
                 <h2 className="text-lg font-semibold mb-4">Summary</h2>
                 <div className="flex justify-between mb-2">
                 <span>Subtotal</span>

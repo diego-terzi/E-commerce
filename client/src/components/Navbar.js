@@ -8,31 +8,62 @@ function Navbar() {
     const navigate = useNavigate();
 
     useEffect(() => {
-        const checkLoginStatus = () => {
+        const checkLoginStatus = async () => {
             const token = localStorage.getItem('token');
-            const storedUsername = localStorage.getItem('username'); // Assume 'username' is the key
-            setIsLoggedIn(!!token);
-            setUsername(storedUsername);
+            const storedUsername = localStorage.getItem('username');
+
+            if (token) {
+                try {
+                    // Supponiamo di avere un endpoint per verificare il token
+                    const response = await fetch('http://localhost:5000/api/verifyToken', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ token }),
+                    });
+
+                    if (response.ok) {
+                        const data = await response.json();
+                        if (data.valid) {
+                            setIsLoggedIn(true);
+                            setUsername(storedUsername);
+                        } else {
+                            handleLogout();
+                        }
+                    } else {
+                        handleLogout();
+                    }
+                } catch (error) {
+                    console.error('Errore nella verifica del token:', error);
+                    handleLogout();
+                }
+            } else {
+                setIsLoggedIn(false);
+                setUsername('');
+            }
         };
-    
-        //window.addEventListener('storage', checkLoginStatus); // Ascolta cambiamenti di localStorage da altre schede
-        window.addEventListener('localStorageChanged', checkLoginStatus);
-        window.addEventListener('checkLog', checkLoginStatus); 
 
-    
+        checkLoginStatus();
+
+        const handleStorageChange = () => {
+            checkLoginStatus();
+        };
+
+        window.addEventListener('localStorageChanged', handleStorageChange);
+        window.addEventListener('checkLog', handleStorageChange);
+
         return () => {
-            //window.removeEventListener('storage', checkLoginStatus);
-            window.removeEventListener('localStorageChanged', checkLoginStatus);
-            window.addEventListener('checkLog', checkLoginStatus); 
-
+            window.removeEventListener('localStorageChanged', handleStorageChange);
+            window.removeEventListener('checkLog', handleStorageChange);
         };
     }, []);
 
     const handleLogout = () => {
-        localStorage.removeItem('token'); // Rimuovi il token dal localStorage
-        localStorage.removeItem('username'); // Rimuovi il nome utente dal localStorage
-        setIsLoggedIn(false);            // Aggiorna lo stato di login
-        navigate('/login');                   // Reindirizza alla pagina principale
+        localStorage.removeItem('token');
+        localStorage.removeItem('username');
+        setIsLoggedIn(false);
+        navigate('/login');
     };
 
     return (

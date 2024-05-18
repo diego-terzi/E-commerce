@@ -18,12 +18,16 @@ const PayPalButton = ({ total }) => {
                 alert('Failed to load the PayPal SDK. Please try again later.');
             };
             document.body.appendChild(script);
+
+            return () => {
+                document.body.removeChild(script); // Pulisci lo script quando il componente si smonta
+            };
         }
     }, []);
 
     useEffect(() => {
         if (isSdkReady && paypalRef.current) {
-            window.paypal.Buttons({
+            const paypalButtons = window.paypal.Buttons({
                 createOrder: (data, actions) => {
                     return actions.order.create({
                         purchase_units: [{
@@ -44,9 +48,15 @@ const PayPalButton = ({ total }) => {
                     console.error('Payment Error:', err);
                     alert('Payment failed. Please try again.');
                 }
-            }).render(paypalRef.current);
+            });
+
+            paypalButtons.render(paypalRef.current);
+
+            // Funzione di pulizia per distruggere i pulsanti PayPal
+            return () => paypalButtons.close();
         }
     }, [isSdkReady, total]);
+
 
     return (
         <div ref={paypalRef}></div>

@@ -61,10 +61,12 @@ exports.verifyToken = (req, res) => {
 
     jwt.verify(token, JWT_SECRET, (err, decoded) => {
         if (err) {
+            console.log("sessine invalida");  //debug
             return res.status(500).json({ valid: false, message: 'Failed to authenticate token.' });
         }
 
         // Se la verifica ha successo, restituisci un risultato positivo
+        console.log("sessine valida");  //debug
         res.json({ valid: true });
     });
 };

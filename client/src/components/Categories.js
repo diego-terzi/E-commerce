@@ -4,12 +4,12 @@ import { Link } from 'react-router-dom';
 
 function Categories() {
   const categories = [
-    { name: 'GPU', imageUrl: 'https://images.nvidia.com/aem-dam/Solutions/geforce/ada/news/rtx-40-series-graphics-cards-announcements/geforce-rtx-4090-product-photo-001.png', link: '/products?categoria=GPU' },
-    { name: 'CPU', imageUrl: 'https://w7.pngwing.com/pngs/203/124/png-transparent-socket-am4-ryzen-multi-core-processor-advanced-micro-devices-central-processing-unit-others-electronic-device-central-processing-unit-advanced-micro-devices-thumbnail.png', link: '/products?categoria=CPU' },
-    { name: 'Ram', imageUrl: 'https://i.pinimg.com/originals/d9/26/92/d926929a407749d1e1a259193bc74885.png', link: '/products?categoria=RAM' },
-    { name: 'SSD', imageUrl: 'https://shop.akinformatica.it/wp-content/uploads/2022/01/it-980-nvme-m2-ssd-mz-v8v1t0bw-530364782.png', link: '/products?categoria=SSD' },
-    { name: 'Alimentatori', imageUrl: 'https://e7.pngegg.com/pngimages/864/915/png-clipart-power-supply-unit-power-converters-aerocool-kcas-650gm-650-00-power-supply-power-supplies-80-plus-computer-cases-housings-computer-electronics-computer.png', link: '/products?categoria=alimentatori' },
-    { name: 'Schede Madri', imageUrl: 'https://e7.pngegg.com/pngimages/23/1019/png-clipart-motherboard-asrock-fatal1ty-990fx-killer-amd-900-chipset-series-line-and-length-electronics-computer.png', link: '/products?categoria=MB' },
+    { name: 'GPU', imageUrl: 'https://www.bleepstatic.com/content/hl-images/2023/09/07/graphics-card.jpg', link: '/products?categoria=GPU' },
+    { name: 'CPU', imageUrl: 'https://hd2.tudocdn.net/1075129?w=824&h=494', link: '/products?categoria=CPU' },
+    { name: 'Ram', imageUrl: 'https://www.pandasecurity.com/it/mediacenter/src/uploads/2020/10/how-to-free-up-RAM-hero.jpg', link: '/products?categoria=RAM' },
+    { name: 'SSD', imageUrl: 'https://academy.avast.com/hubfs/New_Avast_Academy/What%20is%20SSD/Academy-What-is-an-SSD-Thumb-a1.jpg', link: '/products?categoria=SSD' },
+    { name: 'Alimentatori', imageUrl: 'https://hackaday.com/wp-content/uploads/2016/10/atx-psu-featured.jpg?w=640', link: '/products?categoria=alimentatori' },
+    { name: 'Schede Madri', imageUrl: 'https://media.istockphoto.com/id/483147081/photo/futuristic-circuit-board-blue-with-electrons.jpg?s=612x612&w=0&k=20&c=cOlFe3m-qcm4zTmCKxVmX4huAlW9mpwaR2oPZhZjqK0=', link: '/products?categoria=MB' },
   ];
 
   return (

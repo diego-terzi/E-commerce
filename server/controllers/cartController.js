@@ -191,7 +191,7 @@ exports.purchaseCart = async (req, res) => {
 
 //rimuove un prodotto dal carrello
 exports.removeProductFromCart = (req, res) => {
-    const { codice: codice_prodotto } = req.body;
+    const { codice: codice_ordine } = req.body;
     const authHeader = req.headers['authorization'];
 
     if (!authHeader) {
@@ -211,8 +211,8 @@ exports.removeProductFromCart = (req, res) => {
             return res.sendStatus(403);
         }
 
-        console.log('Removing product from cart of user ID:', decoded.username);
-        db.query('DELETE FROM ordini WHERE id = ? AND username = ? AND comprato = 0', [codice_prodotto, decoded.username], (err, result) => {
+        console.log('Removing order from cart of user ID:',codice_ordine, decoded.username);
+        db.query('DELETE FROM ordini WHERE codice = ? AND username = ? AND comprato = 0', [codice_ordine, decoded.username], (err, result) => {
             if (err) {
                 console.error("Errore nella rimozione del prodotto dal carrello");
                 return res.status(500).send(err);

@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+
 
 function RegisterPage() {
   const [nome, setFirstName] = useState('');
@@ -9,6 +11,8 @@ function RegisterPage() {
   const [address, setAddress] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [notification, setNotification] = useState({ message: '', type: '' });
+  const navigate = useNavigate();
+
 
 
   const handleSubmit = async (event) => {
@@ -41,6 +45,7 @@ function RegisterPage() {
           const result = await response.json();
           localStorage.setItem('token', result.token);
           localStorage.setItem('username', result.username);
+
         if (!result.username) {  // Verifica la presenza del nome utente
           console.error('No username found');
           return; // Interrompe l'esecuzione se non c'è nome utente
@@ -52,6 +57,7 @@ function RegisterPage() {
           emitLocalStorageChanged();
           console.log('Registration successful');
           setNotification({ message: 'Registrazione avvenuta con successo!', type: 'success' });
+          navigate('/');
         } else {
           throw new Error('Failed to register');
         }

@@ -1,7 +1,7 @@
 import React from 'react';
+import logo from '../logo-final.png';
 
 function AboutSection() {
-const logo = 'https://e7.pngegg.com/pngimages/768/54/png-clipart-nerd-logo-amity-university-dubai-child-glasses.png';  // Assicurati di sostituire con il percorso corretto
 
     return (
         <div className="about-section flex items-center bg-white p-8">

@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 
-
 function Categories() {
   const categories = [
     { name: 'GPU', imageUrl: 'https://www.bleepstatic.com/content/hl-images/2023/09/07/graphics-card.jpg', link: '/products?categoria=GPU' },
@@ -13,13 +12,13 @@ function Categories() {
   ];
 
   return (
-    <div className="p-5 flex flex-col items-center"> {/* Utilizziamo flex e flex-col per centrare la scritta sopra ai quadrati */}
-      <h1 className="text-3xl text-center font-bold mb-5">Scegli una categoria</h1>
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-screen-md"> {/* Manteniamo la griglia 3x2 con larghezza massima */}
+    <div className="p-5 flex flex-col items-center">
+      <p className="text-xl text-center text-gray-400 mb-8">Scegli una categoria dal nostro catalogo</p> 
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-screen-lg">
         {categories.map((category) => (
           <Link to={category.link} key={category.name} className="block">
             <div className="relative overflow-hidden rounded-lg aspect-w-1 aspect-h-1">
-              <img src={category.imageUrl} alt={category.name} className=" w-70 h-40 object-cover object-center" />
+              <img src={category.imageUrl} alt={category.name} className="w-full h-64 object-cover object-center" />
               <div className="absolute bottom-0 left-0 bg-gray-900/75 text-white p-2 w-full text-lg text-center">
                 {category.name}
               </div>

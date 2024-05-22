@@ -1,23 +1,26 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 function LoginPage() {
   const [notification, setNotification] = useState({ message: '', type: '' });
   const [showPassword, setShowPassword] = useState(false);
   const [mail, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const navigate = useNavigate();
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-  
+
     const userData = {
       mail,
       password,
     };
-     // Funzione per lanciare un evento personalizzato
+    
+    // Funzione per lanciare un evento personalizzato
     function emitLocalStorageChanged() {
       window.dispatchEvent(new CustomEvent('localStorageChanged'));
     }
-  
+
     try {
       const response = await fetch('http://localhost:5000/api/login', {
         method: 'POST',
@@ -26,7 +29,7 @@ function LoginPage() {
         },
         body: JSON.stringify(userData)
       });
-  
+
       if (response.ok) {
         const result = await response.json();
         localStorage.setItem('token', result.token);  // Memorizza il token nel localStorage
@@ -42,6 +45,9 @@ function LoginPage() {
         emitLocalStorageChanged();  // Lancia l'evento personalizzato dopo aver salvato il token
         console.log('Login successful');
         setNotification({ message: 'Login effettuato con successo!', type: 'success' });
+        
+        // Reindirizza alla pagina /home
+        navigate('/');
       } else {
         throw new Error('Login fallito');
       }
@@ -49,34 +55,34 @@ function LoginPage() {
       console.error('Login error:', error);
       setNotification({ message: 'Errore nel login: ' + error.message, type: 'error' });
     }
-  }
+  };
 
-  // banner
+  // Banner
   const Notification = ({ notification }) => {
     if (!notification.message) return null;
-  
+
     return (
       <div className={`flex items-center p-4 mb-4 text-sm rounded-lg ${notification.type === 'success' ? 'text-green-800 bg-white border-2 border-green-800' : 'text-red-800 bg-white border-2 border-red-800'} dark:bg-white-800 max-w-md mx-auto shadow-lg`} role="alert">
-        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" class="bi bi-info-circle-fill" viewBox="0 0 16 16">
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" className="bi bi-info-circle-fill" viewBox="0 0 16 16">
           <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2"/>
         </svg>
-        <div style={{ marginLeft: '10px' }}  >
+        <div style={{ marginLeft: '10px' }}>
           <span className="font-semibold text-lg">{notification.type === 'success' ? 'Successo!  ' : 'Errore!  '}</span> <span className="font-medium">{notification.message}</span>
         </div>
       </div>
     );
-    
   };
-  //faccio sparire il banner dopo 5 secondi
+
+  // Faccio sparire il banner dopo 5 secondi
   useEffect(() => {
     const timer = setTimeout(() => {
       if (notification.message) {
         setNotification({ message: '', type: '' });
       }
     }, 5000);
-  
+
     return () => clearTimeout(timer);
-  }, [notification, setNotification]);  
+  }, [notification, setNotification]);
 
   return (
     <>
@@ -127,11 +133,11 @@ function LoginPage() {
                   required
                   className="block w-full rounded-md border-0 px-2 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
                 />
-                  <button
+                <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   className="ml-3 text-sm text-gray-600 hover:text-gray-900"
-                  >
+                >
                   {showPassword ? 'Hide' : 'Show'}
                 </button>
               </div>

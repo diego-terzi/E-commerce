@@ -188,3 +188,41 @@ exports.purchaseCart = async (req, res) => {
         });
     });
 }
+
+//rimuove un prodotto dal carrello
+exports.removeProductFromCart = (req, res) => {
+    const { codice: codice_prodotto } = req.body;
+    const authHeader = req.headers['authorization'];
+
+    if (!authHeader) {
+        console.log('No authorization header');
+        return res.status(401).send('No authorization header');
+    }
+
+    const token = authHeader.split(' ')[1];
+    if (!token) {
+        console.log('No token found in the authorization header');
+        return res.status(401).send('No token provided');
+    }
+
+    jwt.verify(token, JWT_SECRET, (err, decoded) => {
+        if (err) {
+            console.log('Failed to authenticate token');
+            return res.sendStatus(403);
+        }
+
+        console.log('Removing product from cart of user ID:', decoded.username);
+        db.query('DELETE FROM ordini WHERE id = ? AND username = ? AND comprato = 0', [codice_prodotto, decoded.username], (err, result) => {
+            if (err) {
+                console.error("Errore nella rimozione del prodotto dal carrello");
+                return res.status(500).send(err);
+            }
+
+            if (result.affectedRows === 0) {
+                return res.status(404).json({message: 'No such product in the cart for this user'});
+            }
+
+            res.status(200).json({message: 'Product removed from cart successfully'});
+        });
+    });
+}

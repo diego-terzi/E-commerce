@@ -10,6 +10,7 @@ const { JWT_SECRET } = process.env;
 
 //tutti i prodotti con valutazione media, eventualmente filtrati e ordinati per prezzo
 exports.getProductsFiltered = (req, res) => {
+    console.log('Received req get products')
     const categoria = req.query.categoria;
     const priceRange = req.query.costo;
     const sort = req.query.sort;
@@ -78,6 +79,8 @@ exports.getProductsFiltered = (req, res) => {
 //manda le infroamzioni di un prodotto preciso
 exports.getProductById = (req, res) => {
     const productId = req.params.id;
+
+    console.log('Received req get product by id: ', productId)
 
     let query = "SELECT * FROM PRODOTTI WHERE id = ?";
     let queryParams = [productId];
@@ -175,7 +178,7 @@ exports.addProductToCart = async (req, res) => {
 };
 
 
-
+//rimuovi qua sotto
 /*
 //poi togli Improved e elimina l'altra funzione      AL MOMENTO INUTILIZZATAAAAAAAAAA
 exports.getProductsImproved = (req, res) => {

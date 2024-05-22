@@ -2,11 +2,13 @@ import React, { useState, useEffect, useCallback } from 'react';
 import axios from 'axios';
 import ProductCart from '../components/ProductCart';
 import PayPalButton from '../components/PayPalButton';
+import { useNavigate } from 'react-router-dom'; // Importa useNavigate
 
 function CartPage() {
   const [products, setProducts] = useState([]);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-  
+  const navigate = useNavigate(); // Utilizza useNavigate
+
   useEffect(() => {
     let isMounted = true; // Flag per controllare il mount status
 
@@ -110,6 +112,11 @@ const handleDecreaseQuantity = async (productCode) => {
   }
 };
 
+const handlePaypalButtonClick = () => {
+  // Dopo il pagamento, reindirizza l'utente a "/"
+  navigate("/");
+};
+
 const calculateSubtotal = useCallback(() => {
   return products.reduce((total, product) => total + product.costo * product.quantita, 0).toFixed(2);
 }, [products]); // Aggiungi le dipendenze di calculateSubtotal qui
@@ -173,7 +180,7 @@ const calculateTotal = useCallback(() => {
                 <span className="font-semibold">Total</span>
                 <span className="font-semibold">${(parseFloat(calculateSubtotal()) + 1.99 + 3.99).toFixed(2)}</span>
               </div>
-              <PayPalButton calculateTotal={calculateTotal} />
+              <PayPalButton onClick={handlePaypalButtonClick} calculateTotal={calculateTotal} />
             </div>
           </div>
         </div>

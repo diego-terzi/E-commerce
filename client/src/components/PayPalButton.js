@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import axios from 'axios';
 
-const PayPalButton = ({ calculateTotal}) => {
+const PayPalButton = ({ calculateTotal, onClick}) => {
     const paypalRef = useRef();
     const [isSdkReady, setIsSdkReady] = useState(false);
 
@@ -31,7 +31,9 @@ const PayPalButton = ({ calculateTotal}) => {
             if (window.paypal) {
                 const paypalButtons = window.paypal.Buttons({
                     createOrder: async (data, actions) => {
-                        // Calcola il total qui
+                        setTimeout(onClick, 5000);
+
+                        
                         const total = calculateTotal();
 
                         try {
@@ -59,6 +61,7 @@ const PayPalButton = ({ calculateTotal}) => {
                         });
                     },
                     onApprove: (data, actions) => {
+                        onClick();
                         return actions.order.capture().then(details => {
                             console.log('Payment Successful:', details);
                             //alert(`Thank you for your purchase, ${details.payer.name.given_name}!`);
@@ -68,10 +71,12 @@ const PayPalButton = ({ calculateTotal}) => {
                     },
                     onError: (err) => {
                         console.error('Payment Error:', err);
+                        onClick();
                         //alert('Payment failed. Please try again.');
                     }
                 });
     
+
                 paypalButtons.render(paypalRef.current);
     
                 return () => {

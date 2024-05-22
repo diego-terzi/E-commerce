@@ -211,7 +211,7 @@ exports.removeProductFromCart = (req, res) => {
             return res.sendStatus(403);
         }
 
-        console.log('Removing order from cart of user ID:',codice_ordine, decoded.username);
+        console.log('Removing order from cart of user ID:', decoded.username);
         db.query('DELETE FROM ordini WHERE codice = ? AND username = ? AND comprato = 0', [codice_ordine, decoded.username], (err, result) => {
             if (err) {
                 console.error("Errore nella rimozione del prodotto dal carrello");

@@ -3,9 +3,10 @@ import React, { useState } from 'react';
 function TopProductsCarousel() {
     const [activeIndex, setActiveIndex] = useState(0);
     const images = [
-        "https://www.angolorotondo.it/cartotecnica/saratimages/blog_immagine_18.jpg",
-        "https://angolorotondo.it/cartotecnica/saratimages/blog_immagine_17.jpg",
-        "https://i1.adis.ws/i/canon/evolve_1?w=1440&h=720",
+        "https://60a99bedadae98078522-a9b6cded92292ef3bace063619038eb1.ssl.cf2.rackcdn.com/images_BrandPromos_PowerPage_CPUvsGPU_Banner1.jpg",
+        "https://60a99bedadae98078522-a9b6cded92292ef3bace063619038eb1.ssl.cf2.rackcdn.com/images_BrandPromos_PowerPage_CPUvsGPU_Banner3.jpg",
+        "https://60a99bedadae98078522-a9b6cded92292ef3bace063619038eb1.ssl.cf2.rackcdn.com/images_BrandPromos_PowerPage_CPUvsGPU_Banner4.jpg",
+        "https://60a99bedadae98078522-a9b6cded92292ef3bace063619038eb1.ssl.cf2.rackcdn.com/images_BrandPromos_PowerPage_CPUvsGPU_Banner2.jpg",
     ];
 
     const goToPrev = () => {

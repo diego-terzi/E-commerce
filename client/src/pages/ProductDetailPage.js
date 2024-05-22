@@ -97,7 +97,7 @@ function ProductDetailPage() {
                   ))}
                 </div>
                 <p className="text-sm font-medium leading-none text-gray-500">
-                  ({product.valutazioneMedia})
+                  ({product.valutazioneMedia.toFixed(1)})
                 </p>
               </div>
             </div>

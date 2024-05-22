@@ -121,7 +121,7 @@ const calculateTotal = useCallback(() => {
   if (!isLoggedIn) {
     return (
       <div className="bg-gray-100 h-screen flex justify-center items-center">
-        <h1 className="text-xl font-semibold">Please log in first</h1>
+        <h1 className="text-5xl font-semibold">Please log in first</h1>
       </div>
     );
   }
@@ -129,7 +129,7 @@ const calculateTotal = useCallback(() => {
   if (products.length === 0 && isLoggedIn) {
     return (
       <div className="bg-gray-100 h-screen flex justify-center items-center">
-        <h1 className="text-xl font-semibold">Cart Empty</h1>
+        <h1 className="text-5xl font-semibold">Cart Empty</h1>
       </div>
     );
   }

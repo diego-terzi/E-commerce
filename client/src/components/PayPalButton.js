@@ -16,7 +16,7 @@ const PayPalButton = ({ calculateTotal}) => {
             script.onload = () => setIsSdkReady(true);
             script.onerror = () => {
                 console.error('Failed to load the PayPal SDK. Please try again later.');
-                alert('Failed to load the PayPal SDK. Please try again later.');
+                //alert('Failed to load the PayPal SDK. Please try again later.');
             };
             document.body.appendChild(script);
 
@@ -61,14 +61,14 @@ const PayPalButton = ({ calculateTotal}) => {
                     onApprove: (data, actions) => {
                         return actions.order.capture().then(details => {
                             console.log('Payment Successful:', details);
-                            alert(`Thank you for your purchase, ${details.payer.name.given_name}!`);
+                            //alert(`Thank you for your purchase, ${details.payer.name.given_name}!`);
                         }).catch(err => {
                             console.error('Order capture error:', err);
                         });
                     },
                     onError: (err) => {
                         console.error('Payment Error:', err);
-                        alert('Payment failed. Please try again.');
+                        //alert('Payment failed. Please try again.');
                     }
                 });
     

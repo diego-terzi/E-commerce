@@ -1,6 +1,4 @@
-//questo file contiene i metodi di interazione con paypal 
-const db = require('../config/db');
-const jwt = require('jsonwebtoken');
+//questo file contiene i metodi di interazione con paypal
 const { v4: uuidv4 } = require('uuid');
 const dotenv = require('dotenv');
 const axios = require('axios');

@@ -8,8 +8,6 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// tutte le richieste che iniziano con "/" saranno gestite dal router
-// in realtà secondo me sto dando come path relativo / a cui router.js aggiungerà i suoi path
 app.use('/api', router);
 
 const PORT = 5000;

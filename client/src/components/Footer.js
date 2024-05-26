@@ -12,7 +12,7 @@ function Footer() {
                 </div>
                 <div>
                     <h3 className="font-bold text-lg">Supporto</h3>
-                    <p>assistenza@interrupt21h.com</p>
+                    <p>assistance@interrupt21h.com</p>
                     <p>+39 987 654 3210</p>
                 </div>
                 <div>

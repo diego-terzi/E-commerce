@@ -22,10 +22,10 @@ function TopProductsCarousel() {
     };
 
     return (
-        <div className="relative w-full flex flex-row justify-center items-center" style={{ margin: 20, padding: 0 }}>
-            <div className="w-1/4 text-center" style={{ margin: 120, padding: 0 }}>
-                <h2 className="text-3xl font-bold mb-4 ">Benvenuti nel nostro<br />  E-Commerce</h2>
-                <p className="text-lg">
+        <div className="relative w-full flex flex-row justify-center items-center" style={{ margin: 0, padding: 0 }}>
+            <div className="w-1/4 text-center" style={{ margin: 100, padding: 0, marginLeft: '9%' }}>
+                <h2 className="text-3xl font-bold mb-4 " style={{ fontSize: '2.5rem' }}>Benvenuti nel nostro<br />  E-Commerce</h2>
+                <p className="text-lg" style={{ fontSize: '1.25rem' }}>
                     Scopri la qualità dei nostri prodotti: componenti di ultima generazione, 
                     ideali per ogni esigenza di informatica. Siamo il posto giusto per trovare 
                     qualsiasi tipo di prodotto per PC, dalle schede madri ai processori, 

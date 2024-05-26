@@ -122,7 +122,6 @@ exports.addProductToCart = async (req, res) => {
     let orderCode;
     let isUnique = false;
 
-    //estraggo l username dal jwt
     const authHeader = req.headers['authorization'];
     if (!authHeader) {
         console.log('No authorization header');
@@ -143,13 +142,13 @@ exports.addProductToCart = async (req, res) => {
         console.log('Failed to decode the token');
         return res.status(401).send('Failed to decode the token');
     }
-    //ora che l ho estratto aggiorno il db
+    
     try {
         // Cerca un ordine esistente con lo stesso id del prodotto e non ancora acquistato
-        db.query = util.promisify(db.query); // Ora db.query supporta le promesse
+        db.query = util.promisify(db.query);
         try {
             let existingOrder = await db.query('SELECT * FROM ordini WHERE id = ? AND username = ? AND comprato = 0', [productId, username]);
-            //console.log(existingOrder);
+
             if (existingOrder.length > 0) {
                 await db.query('UPDATE ordini SET quantita = quantita + ? WHERE id = ? AND username = ? AND comprato = 0', [quantity, productId, username]);
             } else {
@@ -163,7 +162,7 @@ exports.addProductToCart = async (req, res) => {
                     }
                 }
                 await db.query('INSERT INTO ordini SET ?', { codice: orderCode, id: productId, quantita: quantity, username: username, comprato: 0 });
-            }/**/
+            }
         } catch (err) {
             console.log(err);
             return res.status(500).send('Database error');
